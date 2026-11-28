@@ -261,7 +261,7 @@
 
       const environmentMenu = environmentDropdown.querySelector('.nav-dropdown-menu');
       if (environmentMenu) {
-        const environmentLink = environmentMenu.querySelector('.nav-environment-link, a[href$="crypto-environment.html"]');
+        const environmentLink = environmentMenu.querySelector('.nav-environment-link, a[href$="environmentalmission.html"]');
         updateLinkContent(environmentLink, mapping.environmentMission, mapping.environmentMissionAria);
 
         const aboutEcoTourismLink = environmentMenu.querySelector('.nav-about-ecotourism, a[href$="about-ecotourism.html"]');
@@ -274,7 +274,7 @@
         updateLinkContent(hotelChainsLink, mapping.hotelChains, mapping.hotelChainsAria);
       }
     } else {
-      const environmentMissionLinks = navRoot.querySelectorAll('.nav-box-environment, a[href$="crypto-environment.html"]');
+      const environmentMissionLinks = navRoot.querySelectorAll('.nav-box-environment, a[href$="environmentalmission.html"]');
       environmentMissionLinks.forEach(function(link) {
         if (link.closest('.nav-links')) {
           return;
@@ -415,7 +415,7 @@
           updateLinkContent(anchor, mapping.hotelChains, mapping.hotelChainsAria);
         } else if (href === 'culture-blog.html') {
           updateLinkContent(anchor, mapping.cultureBlog, mapping.cultureBlogAria);
-        } else if (href === 'crypto-environment.html') {
+        } else if (href === 'environmentalmission.html') {
           updateLinkContent(anchor, mapping.environmentMission, mapping.environmentMissionAria);
         } else if (href === 'about-ecotourism.html') {
           updateLinkContent(anchor, mapping.aboutEcoTourism, mapping.aboutEcoTourismAria);

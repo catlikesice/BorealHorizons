@@ -12,7 +12,7 @@ const navPages = [
   'account.html',
   'business-register.html',
   'contact.html',
-  'crypto-environment.html',
+  'environmentalmission.html',
   'crypto-reliability.html',
   'forgot-password.html',
   'hotel-chains.html',
@@ -60,6 +60,13 @@ test('Hotel Chains page uses Copenhagenbysea as the hero banner', () => {
   assert.match(html, /hotel-chains-hero-title/);
 });
 
+test('Environmental Mission page uses unsustainability as the hero banner', () => {
+  const html = fs.readFileSync(path.join(root, 'environmentalmission.html'), 'utf8');
+  assert.match(html, /environment-header-banner/);
+  assert.match(html, /images\/unsustainability\.png/);
+  assert.match(html, /environment-hero-title/);
+});
+
 test('navbar account control has a dropdown under the accounts portal', () => {
   navPages.concat(['checkout.html']).forEach((fileName) => {
     const html = fs.readFileSync(path.join(root, fileName), 'utf8');
@@ -76,7 +83,7 @@ test('navbar account control has a dropdown under the accounts portal', () => {
 });
 
 test('reference footers sit outside the centered article column', () => {
-  ['crypto-environment.html', 'hotel-chains.html'].forEach((fileName) => {
+  ['environmentalmission.html', 'hotel-chains.html'].forEach((fileName) => {
     const html = fs.readFileSync(path.join(root, fileName), 'utf8');
     const mainStart = html.indexOf('<main');
     const mainEnd = html.indexOf('</main>');
