@@ -23,7 +23,7 @@ const navPages = [
   'search.html'
 ];
 
-test('primary nav pages expose a Social Mission dropdown with About EcoTourism and hotel chains', () => {
+test('primary nav pages expose a Social Mission dropdown with About EcoTourism', () => {
   navPages.forEach((fileName) => {
     const html = fs.readFileSync(path.join(root, fileName), 'utf8');
     assert.match(html, /nav-dropdown-environment/, `${fileName} should include the social mission dropdown`);
@@ -35,7 +35,13 @@ test('primary nav pages expose a Social Mission dropdown with About EcoTourism a
     const envStart = html.indexOf('nav-dropdown-environment');
     const envEnd = html.indexOf('</details>', envStart);
     const envBlock = html.slice(envStart, envEnd);
-    assert.match(envBlock, /nav-hotel-chains/, `${fileName} should nest hotel chains under Social Mission`);
+    assert.equal(envBlock.includes('nav-hotel-chains'), false, `${fileName} should not keep hotel chains under Social Mission`);
+
+    const reliabilityStart = html.indexOf('nav-dropdown-reliability');
+    const reliabilityEnd = html.indexOf('</details>', reliabilityStart);
+    const reliabilityBlock = html.slice(reliabilityStart, reliabilityEnd);
+    assert.match(reliabilityBlock, /nav-hotel-chains/, `${fileName} should nest hotel chains under Reliable Blockchain`);
+    assert.match(reliabilityBlock, /nav-reliability-link/, `${fileName} should keep Reliable Blockchain in its dropdown`);
 
     const homeStart = html.indexOf('nav-dropdown-home');
     const homeEnd = html.indexOf('</details>', homeStart);
@@ -103,5 +109,6 @@ test('nav translations include Social Mission, Environmental Mission, and About 
   assert.match(source, /aboutEcoTourism: 'About EcoTourism'/);
   assert.match(source, /hotelChains: 'Tailored for Hotel Chains'/);
   assert.match(source, /nav-dropdown-environment/);
+  assert.match(source, /nav-dropdown-reliability/);
   assert.match(source, /mapping\.socialMission/);
 });
