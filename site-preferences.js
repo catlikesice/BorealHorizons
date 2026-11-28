@@ -167,9 +167,24 @@
     CHANGE_EVENT: LANGUAGE_CHANGE_EVENT
   };
 
+  function loadSiteFooter() {
+    const src = 'assets/site-footer.js';
+    if (scriptAlreadyPresent(src) || window.SiteFooter) {
+      if (window.SiteFooter && typeof window.SiteFooter.init === 'function') {
+        window.SiteFooter.init();
+      }
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = assetRoot + src;
+    script.async = false;
+    (document.body || document.documentElement).appendChild(script);
+  }
+
   function autoInit() {
     mountBookingNavbar();
     initLanguagePreference();
+    loadSiteFooter();
   }
 
   // City and hotel booking pages ship a language control and no site navbar.
