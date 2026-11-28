@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'crypto-environment.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'environmentalmission.html'), 'utf8');
 
 test('Environmental Mission page covers UN SDGs 8, 9, 11, and 12', () => {
   assert.match(html, /Supporting the UN Sustainable Development Goals/);
