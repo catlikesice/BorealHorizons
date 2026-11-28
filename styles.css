@@ -5157,3 +5157,49 @@ body:has(.trip-builder) {
   font-weight: 700;
 }
 
+/* Site-wide legal links injected into copyright footers */
+footer .footer-nav,
+footer [data-site-footer-links] {
+  display: block;
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+footer .footer-nav a,
+footer [data-site-footer-links] a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+footer .footer-nav a:hover,
+footer .footer-nav a:focus-visible,
+footer [data-site-footer-links] a:hover,
+footer [data-site-footer-links] a:focus-visible {
+  color: #1f3d1a;
+}
+
+.legal-page .legal-updated {
+  margin: 0 0 1.25rem;
+  color: #3d5a36;
+  font-size: 0.95rem;
+}
+
+.legal-page section + section {
+  margin-top: 1.75rem;
+}
+
+.legal-page h2 {
+  margin-bottom: 0.55rem;
+}
+
+.legal-page ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.legal-page li + li {
+  margin-top: 0.35rem;
+}
+
