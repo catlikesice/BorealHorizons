@@ -5,6 +5,45 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Crypto Payments and the Environment</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Environmental Mission page: UN sustainability poster replaces the lime hero fill.
+       Full-bleed cover matches hotel-chains / reliability; title sits on a bottom scrim. */
+    .environment-header-banner {
+      position: relative;
+      margin: 0;
+      background: #07140f;
+      min-height: 28.54vw;
+    }
+
+    .environment-header-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .environment-header-banner > .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      box-sizing: border-box;
+      min-height: 28.54vw;
+      margin: 0;
+      padding: 2.4rem var(--gutter) 1.8rem;
+      background: linear-gradient(to top, rgba(7, 20, 15, 0.78) 0%, rgba(7, 20, 15, 0.2) 55%, transparent 100%) !important;
+      line-height: normal;
+    }
+
+    .environment-header-banner > .hero h2 {
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -72,6 +111,13 @@
       </div>
     </nav>
   </header>
+
+  <div class="environment-header-banner">
+    <img src="images/unsustainability.png" alt="UN Sustainable Development Goals — a new agenda for a sustainable world" width="1023" height="756">
+    <section class="hero">
+      <h2 id="environment-hero-title">Crypto Payments and the Environment</h2>
+    </section>
+  </div>
 
   <main class="content" id="page">
         <section>
