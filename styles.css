@@ -322,6 +322,10 @@ header a { position: static !important; left: auto !important; right: auto !impo
   min-width: 240px;
 }
 
+.nav-dropdown-reliability .nav-dropdown-menu {
+  min-width: 260px;
+}
+
 .nav-dropdown[open] .nav-dropdown-menu {
   display: flex;
   flex-direction: column;
@@ -3715,6 +3719,10 @@ header:has(.nav-inner) .nav-dropdown-environment .nav-dropdown-menu {
   min-width: 240px !important;
 }
 
+header:has(.nav-inner) .nav-dropdown-reliability .nav-dropdown-menu {
+  min-width: 260px !important;
+}
+
 header:has(.nav-inner) .nav-dropdown-account .nav-dropdown-menu {
   left: auto !important;
   right: 0 !important;
@@ -4030,6 +4038,7 @@ header:has(.nav-inner) .site-nav.is-open .nav-toggle__bars::after {
   header:has(.nav-inner) .nav-dropdown-menu,
   header:has(.nav-inner) .nav-dropdown-home .nav-dropdown-menu,
   header:has(.nav-inner) .nav-dropdown-environment .nav-dropdown-menu,
+  header:has(.nav-inner) .nav-dropdown-reliability .nav-dropdown-menu,
   header:has(.nav-inner) .nav-dropdown-account .nav-dropdown-menu {
     position: static !important;
     left: auto !important;

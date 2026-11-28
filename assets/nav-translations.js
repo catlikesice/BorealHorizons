@@ -269,9 +269,6 @@
 
         const ruralToursLink = environmentMenu.querySelector('.nav-rural-tours, a[href$="html/tours/index.html"]');
         updateLinkContent(ruralToursLink, mapping.ruralTours, mapping.ruralToursAria);
-
-        const hotelChainsLink = environmentMenu.querySelector('.nav-hotel-chains, a[href$="hotel-chains.html"]');
-        updateLinkContent(hotelChainsLink, mapping.hotelChains, mapping.hotelChainsAria);
       }
     } else {
       const environmentMissionLinks = navRoot.querySelectorAll('.nav-box-environment, a[href$="environmentalmission.html"]');
@@ -283,13 +280,28 @@
       });
     }
 
-    const reliableBlockchainLinks = navRoot.querySelectorAll('.nav-box-reliability, a[href$="crypto-reliability.html"]');
-    reliableBlockchainLinks.forEach(function(link) {
-      if (link.closest('.nav-links')) {
-        return;
+    const reliabilityDropdown = navRoot.querySelector('.nav-dropdown-reliability');
+    if (reliabilityDropdown) {
+      const reliabilitySummary = reliabilityDropdown.querySelector('summary.nav-box-reliability');
+      updateSummaryContent(reliabilitySummary, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+
+      const reliabilityMenu = reliabilityDropdown.querySelector('.nav-dropdown-menu');
+      if (reliabilityMenu) {
+        const reliabilityLink = reliabilityMenu.querySelector('.nav-reliability-link, a[href$="crypto-reliability.html"]');
+        updateLinkContent(reliabilityLink, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+
+        const hotelChainsLink = reliabilityMenu.querySelector('.nav-hotel-chains, a[href$="hotel-chains.html"]');
+        updateLinkContent(hotelChainsLink, mapping.hotelChains, mapping.hotelChainsAria);
       }
-      updateLinkContent(link, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
-    });
+    } else {
+      const reliableBlockchainLinks = navRoot.querySelectorAll('.nav-box-reliability, a[href$="crypto-reliability.html"]');
+      reliableBlockchainLinks.forEach(function(link) {
+        if (link.closest('.nav-links')) {
+          return;
+        }
+        updateLinkContent(link, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+      });
+    }
 
     const signedIn = Boolean(window.AuthClient && typeof window.AuthClient.getUser === 'function' && window.AuthClient.getUser());
 
