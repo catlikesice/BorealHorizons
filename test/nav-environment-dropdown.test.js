@@ -23,13 +23,24 @@ const navPages = [
   'search.html'
 ];
 
-test('primary nav pages expose an Environmental Mission dropdown with About EcoTourism', () => {
+test('primary nav pages expose a Social Mission dropdown with About EcoTourism and hotel chains', () => {
   navPages.forEach((fileName) => {
     const html = fs.readFileSync(path.join(root, fileName), 'utf8');
-    assert.match(html, /nav-dropdown-environment/, `${fileName} should include the environment dropdown`);
-    assert.match(html, /Environmental Mission/, `${fileName} should use the renamed label`);
+    assert.match(html, /nav-dropdown-environment/, `${fileName} should include the social mission dropdown`);
+    assert.match(html, /Social Mission/, `${fileName} should use the Social Mission label`);
     assert.match(html, /about-ecotourism\.html/, `${fileName} should link to About EcoTourism`);
+    assert.match(html, /hotel-chains\.html/, `${fileName} should link to Tailored for Hotel Chains`);
     assert.equal(html.includes('Environment Mission'), false, `${fileName} should not keep the old label`);
+
+    const envStart = html.indexOf('nav-dropdown-environment');
+    const envEnd = html.indexOf('</details>', envStart);
+    const envBlock = html.slice(envStart, envEnd);
+    assert.match(envBlock, /nav-hotel-chains/, `${fileName} should nest hotel chains under Social Mission`);
+
+    const homeStart = html.indexOf('nav-dropdown-home');
+    const homeEnd = html.indexOf('</details>', homeStart);
+    const homeBlock = html.slice(homeStart, homeEnd);
+    assert.equal(homeBlock.includes('nav-hotel-chains'), false, `${fileName} should not keep hotel chains under Home`);
   });
 });
 
@@ -78,9 +89,12 @@ test('reference footers sit outside the centered article column', () => {
   assert.doesNotMatch(contact, /<footer[^>]*\bcontainer\b/);
 });
 
-test('nav translations include Environmental Mission and About EcoTourism', () => {
+test('nav translations include Social Mission, Environmental Mission, and About EcoTourism', () => {
   const source = fs.readFileSync(path.join(root, 'assets/nav-translations.js'), 'utf8');
+  assert.match(source, /socialMission: 'Social Mission'/);
   assert.match(source, /environmentMission: 'Environmental Mission'/);
   assert.match(source, /aboutEcoTourism: 'About EcoTourism'/);
+  assert.match(source, /hotelChains: 'Tailored for Hotel Chains'/);
   assert.match(source, /nav-dropdown-environment/);
+  assert.match(source, /mapping\.socialMission/);
 });
