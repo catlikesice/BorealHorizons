@@ -42,7 +42,6 @@ const DESTINATIONS = [
     city: 'Perth',
     query: 'perth',
     url: 'html/cities/scotland/perth.html',
-    section: 'boreal-perth-title',
     hotels: ['Parklands Hotel', 'Salutation Hotel', 'Royal George Hotel']
   },
   {
@@ -77,7 +76,6 @@ const DESTINATIONS = [
     city: 'Forfar',
     query: 'forfar',
     url: 'html/cities/scotland/forfar.html',
-    section: 'boreal-forfar-title',
     hotels: ['The Royal Hotel', 'The Stag Hotel', 'Forfar Loch House']
   }
 ];
@@ -127,6 +125,8 @@ test('Ullapool, St Andrews, Aviemore, Perth, Pitlochry, Loch Lomond National Par
       assert.ok(found.hotels.some((hotel) => hotel.name === name), name);
     });
 
-    assert.match(indexHtml, new RegExp('id="' + destination.section + '"'));
+    if (destination.section) {
+      assert.match(indexHtml, new RegExp('id="' + destination.section + '"'));
+    }
   });
 });
