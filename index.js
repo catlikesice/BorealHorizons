@@ -37,7 +37,13 @@ app.use('/api/tour-interest', tourInterestRouter);
 app.use(serveCityPage);
 
 // Serve the static multi-page site alongside the API.
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname), {
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+  }
+}));
 
 // Apply rate limiter middleware before remaining route handlers
 app.use(rateLimiter);

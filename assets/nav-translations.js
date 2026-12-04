@@ -178,8 +178,55 @@
     return 'en';
   }
 
-  function updateLinkContent(link, text, ariaText) {
+  const originalElementState = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+  function normalizeText(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  }
+
+  function getOriginalState(el) {
+    if (!el || !originalElementState) {
+      return null;
+    }
+    if (!originalElementState.has(el)) {
+      originalElementState.set(el, {
+        text: el.textContent,
+        ariaLabel: el.hasAttribute('aria-label') ? el.getAttribute('aria-label') : null,
+        title: el.hasAttribute('title') ? el.getAttribute('title') : null,
+        placeholder: el.hasAttribute('placeholder') ? el.getAttribute('placeholder') : null
+      });
+    }
+    return originalElementState.get(el);
+  }
+
+  function isDomEdited(originalValue, englishBaseline) {
+    const normalizedOriginal = normalizeText(originalValue);
+    const normalizedBaseline = normalizeText(englishBaseline);
+    return Boolean(normalizedOriginal && normalizedBaseline && normalizedOriginal !== normalizedBaseline);
+  }
+
+  function restoreAttribute(el, attr, originalValue) {
+    if (originalValue === null) {
+      if (el.hasAttribute(attr)) {
+        el.removeAttribute(attr);
+      }
+    } else if (el.getAttribute(attr) !== originalValue) {
+      el.setAttribute(attr, originalValue);
+    }
+  }
+
+  function updateLinkContent(link, text, ariaText, englishText, isEnglish) {
     if (!link || !text) {
+      return;
+    }
+
+    const orig = getOriginalState(link);
+    if (orig && (isEnglish || isDomEdited(orig.text, englishText))) {
+      if (link.textContent !== orig.text) {
+        link.textContent = orig.text;
+      }
+      restoreAttribute(link, 'aria-label', orig.ariaLabel);
+      restoreAttribute(link, 'title', orig.title);
       return;
     }
 
@@ -194,8 +241,18 @@
     }
   }
 
-  function updateSummaryContent(summary, text, ariaText) {
+  function updateSummaryContent(summary, text, ariaText, englishText, isEnglish) {
     if (!summary || !text) {
+      return;
+    }
+
+    const orig = getOriginalState(summary);
+    if (orig && (isEnglish || isDomEdited(orig.text, englishText))) {
+      if (summary.textContent !== orig.text) {
+        summary.textContent = orig.text;
+      }
+      restoreAttribute(summary, 'aria-label', orig.ariaLabel);
+      restoreAttribute(summary, 'title', orig.title);
       return;
     }
 
@@ -210,8 +267,46 @@
     }
   }
 
+  function updateTextContent(el, text, englishText, isEnglish) {
+    if (!el || !text) {
+      return;
+    }
+
+    const orig = getOriginalState(el);
+    if (orig && (isEnglish || isDomEdited(orig.text, englishText))) {
+      if (el.textContent !== orig.text) {
+        el.textContent = orig.text;
+      }
+      return;
+    }
+
+    el.textContent = text;
+  }
+
+  function updateAttributeValue(el, attr, value, englishValue, isEnglish) {
+    if (!el || !value) {
+      return;
+    }
+
+    const orig = getOriginalState(el);
+    const origValue = attr === 'aria-label'
+      ? (orig ? orig.ariaLabel : null)
+      : attr === 'placeholder'
+        ? (orig ? orig.placeholder : null)
+        : (orig ? orig.title : null);
+
+    if (orig && (isEnglish || isDomEdited(origValue, englishValue))) {
+      restoreAttribute(el, attr, origValue);
+      return;
+    }
+
+    el.setAttribute(attr, value);
+  }
+
   function applyNavTranslations(lang) {
-    const mapping = NAV_TRANSLATIONS[lang] || NAV_TRANSLATIONS.en;
+    const english = NAV_TRANSLATIONS.en;
+    const isEnglish = !lang || lang === 'en' || !NAV_TRANSLATIONS[lang];
+    const mapping = isEnglish ? english : NAV_TRANSLATIONS[lang];
     if (!mapping) {
       return;
     }
@@ -224,26 +319,26 @@
     const homeDropdown = navRoot.querySelector('.nav-dropdown-home');
     if (homeDropdown) {
       const homeSummary = homeDropdown.querySelector('summary.nav-box-home');
-      updateSummaryContent(homeSummary, mapping.home, mapping.homeAria);
+      updateSummaryContent(homeSummary, mapping.home, mapping.homeAria, english.home, isEnglish);
 
       const homeMenu = homeDropdown.querySelector('.nav-dropdown-menu');
       if (homeMenu) {
         const homeLink = homeMenu.querySelector('.nav-home-link, a[href$="index.html"]');
-        updateLinkContent(homeLink, mapping.home, mapping.homeAria);
+        updateLinkContent(homeLink, mapping.home, mapping.homeAria, english.home, isEnglish);
 
         const aboutPartnersLink = homeMenu.querySelector('.nav-about-partners, a[href$="about-us-and-partners.html"]');
-        updateLinkContent(aboutPartnersLink, mapping.aboutUsPartners, mapping.aboutUsPartnersAria);
+        updateLinkContent(aboutPartnersLink, mapping.aboutUsPartners, mapping.aboutUsPartnersAria, english.aboutUsPartners, isEnglish);
       }
     } else {
       const homeLinks = navRoot.querySelectorAll('.nav-box-home');
       homeLinks.forEach(function(link) {
-        updateLinkContent(link, mapping.home, mapping.homeAria);
+        updateLinkContent(link, mapping.home, mapping.homeAria, english.home, isEnglish);
       });
     }
 
     const contactLinks = navRoot.querySelectorAll('.nav-box-right');
     contactLinks.forEach(function(link) {
-      updateLinkContent(link, mapping.contact, mapping.contactAria);
+      updateLinkContent(link, mapping.contact, mapping.contactAria, english.contact, isEnglish);
     });
 
     const cultureBlogLinks = navRoot.querySelectorAll('.nav-box-blog, a[href$="culture-blog.html"]');
@@ -251,24 +346,24 @@
       if (link.closest('.nav-links')) {
         return;
       }
-      updateLinkContent(link, mapping.cultureBlog, mapping.cultureBlogAria);
+      updateLinkContent(link, mapping.cultureBlog, mapping.cultureBlogAria, english.cultureBlog, isEnglish);
     });
 
     const environmentDropdown = navRoot.querySelector('.nav-dropdown-environment');
     if (environmentDropdown) {
       const environmentSummary = environmentDropdown.querySelector('summary.nav-box-environment');
-      updateSummaryContent(environmentSummary, mapping.socialMission, mapping.socialMissionAria);
+      updateSummaryContent(environmentSummary, mapping.socialMission, mapping.socialMissionAria, english.socialMission, isEnglish);
 
       const environmentMenu = environmentDropdown.querySelector('.nav-dropdown-menu');
       if (environmentMenu) {
         const environmentLink = environmentMenu.querySelector('.nav-environment-link, a[href$="environmentalmission.html"]');
-        updateLinkContent(environmentLink, mapping.environmentMission, mapping.environmentMissionAria);
+        updateLinkContent(environmentLink, mapping.environmentMission, mapping.environmentMissionAria, english.environmentMission, isEnglish);
 
         const aboutEcoTourismLink = environmentMenu.querySelector('.nav-about-ecotourism, a[href$="about-ecotourism.html"]');
-        updateLinkContent(aboutEcoTourismLink, mapping.aboutEcoTourism, mapping.aboutEcoTourismAria);
+        updateLinkContent(aboutEcoTourismLink, mapping.aboutEcoTourism, mapping.aboutEcoTourismAria, english.aboutEcoTourism, isEnglish);
 
         const ruralToursLink = environmentMenu.querySelector('.nav-rural-tours, a[href$="html/tours/index.html"]');
-        updateLinkContent(ruralToursLink, mapping.ruralTours, mapping.ruralToursAria);
+        updateLinkContent(ruralToursLink, mapping.ruralTours, mapping.ruralToursAria, english.ruralTours, isEnglish);
       }
     } else {
       const environmentMissionLinks = navRoot.querySelectorAll('.nav-box-environment, a[href$="environmentalmission.html"]');
@@ -276,22 +371,22 @@
         if (link.closest('.nav-links')) {
           return;
         }
-        updateLinkContent(link, mapping.environmentMission, mapping.environmentMissionAria);
+        updateLinkContent(link, mapping.environmentMission, mapping.environmentMissionAria, english.environmentMission, isEnglish);
       });
     }
 
     const reliabilityDropdown = navRoot.querySelector('.nav-dropdown-reliability');
     if (reliabilityDropdown) {
       const reliabilitySummary = reliabilityDropdown.querySelector('summary.nav-box-reliability');
-      updateSummaryContent(reliabilitySummary, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+      updateSummaryContent(reliabilitySummary, mapping.reliableBlockchain, mapping.reliableBlockchainAria, english.reliableBlockchain, isEnglish);
 
       const reliabilityMenu = reliabilityDropdown.querySelector('.nav-dropdown-menu');
       if (reliabilityMenu) {
         const reliabilityLink = reliabilityMenu.querySelector('.nav-reliability-link, a[href$="crypto-reliability.html"]');
-        updateLinkContent(reliabilityLink, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+        updateLinkContent(reliabilityLink, mapping.reliableBlockchain, mapping.reliableBlockchainAria, english.reliableBlockchain, isEnglish);
 
         const hotelChainsLink = reliabilityMenu.querySelector('.nav-hotel-chains, a[href$="hotel-chains.html"]');
-        updateLinkContent(hotelChainsLink, mapping.hotelChains, mapping.hotelChainsAria);
+        updateLinkContent(hotelChainsLink, mapping.hotelChains, mapping.hotelChainsAria, english.hotelChains, isEnglish);
       }
     } else {
       const reliableBlockchainLinks = navRoot.querySelectorAll('.nav-box-reliability, a[href$="crypto-reliability.html"]');
@@ -299,7 +394,7 @@
         if (link.closest('.nav-links')) {
           return;
         }
-        updateLinkContent(link, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+        updateLinkContent(link, mapping.reliableBlockchain, mapping.reliableBlockchainAria, english.reliableBlockchain, isEnglish);
       });
     }
 
@@ -308,7 +403,7 @@
     const accountButtons = navRoot.querySelectorAll('.nav-account-btn');
     accountButtons.forEach(function(button) {
       if (!signedIn) {
-        updateSummaryContent(button, mapping.login, mapping.loginAria);
+        updateSummaryContent(button, mapping.login, mapping.loginAria, english.login, isEnglish);
       }
     });
 
@@ -318,101 +413,85 @@
       // Avoid overwriting the signed-in account label managed by AuthClient.
       // The navbar account pill keeps the Login label until someone signs in.
       if (!signedIn && accountSummary && !accountSummary.classList.contains('nav-account-btn')) {
-        updateSummaryContent(accountSummary, mapping.account, mapping.accountAria);
+        updateSummaryContent(accountSummary, mapping.account, mapping.accountAria, english.account, isEnglish);
       }
 
       const accountMenu = accountDropdown.querySelector('.nav-dropdown-menu');
       if (accountMenu) {
         const loginLink = accountMenu.querySelector('.nav-account-login');
-        updateLinkContent(loginLink, mapping.login, mapping.loginAria);
+        updateLinkContent(loginLink, mapping.login, mapping.loginAria, english.login, isEnglish);
 
         const registerLink = accountMenu.querySelector('.nav-account-register');
-        updateLinkContent(registerLink, mapping.register, mapping.registerAria);
+        updateLinkContent(registerLink, mapping.register, mapping.registerAria, english.register, isEnglish);
 
         const accountPageLink = accountMenu.querySelector('.nav-account-page');
-        updateLinkContent(accountPageLink, mapping.viewAccount, mapping.viewAccount);
+        updateLinkContent(accountPageLink, mapping.viewAccount, mapping.viewAccount, english.viewAccount, isEnglish);
 
         const logoutBtn = accountMenu.querySelector('.nav-account-logout');
-        if (logoutBtn && mapping.logOut) {
-          logoutBtn.textContent = mapping.logOut;
-        }
+        updateTextContent(logoutBtn, mapping.logOut, english.logOut, isEnglish);
 
         const signedInPrefix = accountMenu.querySelector('[data-signed-in-prefix]');
-        if (signedInPrefix && mapping.signedInAs) {
-          signedInPrefix.textContent = mapping.signedInAs;
-        }
+        updateTextContent(signedInPrefix, mapping.signedInAs, english.signedInAs, isEnglish);
       }
     }
 
     const loginPopup = document.getElementById('login-popup');
     if (loginPopup) {
       const title = loginPopup.querySelector('#login-popup-title');
-      if (title && mapping.login) {
-        title.textContent = mapping.login;
-      }
+      updateTextContent(title, mapping.login, english.login, isEnglish);
 
       const closeBtn = loginPopup.querySelector('.login-popup__close');
-      if (closeBtn && mapping.closeLogin) {
-        closeBtn.setAttribute('aria-label', mapping.closeLogin);
-      }
+      updateAttributeValue(closeBtn, 'aria-label', mapping.closeLogin, english.closeLogin, isEnglish);
 
       const emailInput = loginPopup.querySelector('#login-popup-email');
       const emailLabel = loginPopup.querySelector('label[for="login-popup-email"]');
       if (emailInput && mapping.affiliatedEmail) {
-        emailInput.setAttribute('placeholder', mapping.affiliatedEmail);
-        emailInput.setAttribute('aria-label', mapping.affiliatedEmail);
+        const emailOrig = getOriginalState(emailInput);
+        const emailEdited = Boolean(emailOrig && isDomEdited(emailOrig.placeholder, english.affiliatedEmail));
+        updateAttributeValue(emailInput, 'placeholder', mapping.affiliatedEmail, english.affiliatedEmail, isEnglish || emailEdited);
+        updateAttributeValue(emailInput, 'aria-label', mapping.affiliatedEmail, english.affiliatedEmail, isEnglish || emailEdited);
       }
-      if (emailLabel && mapping.affiliatedEmail) {
-        emailLabel.textContent = mapping.affiliatedEmail;
-      }
+      updateTextContent(emailLabel, mapping.affiliatedEmail, english.affiliatedEmail, isEnglish);
 
       const passwordInput = loginPopup.querySelector('#login-popup-password');
       const passwordLabel = loginPopup.querySelector('label[for="login-popup-password"]');
       if (passwordInput && mapping.password) {
-        passwordInput.setAttribute('placeholder', mapping.password);
-        passwordInput.setAttribute('aria-label', mapping.password);
+        const passwordOrig = getOriginalState(passwordInput);
+        const passwordEdited = Boolean(passwordOrig && isDomEdited(passwordOrig.placeholder, english.password));
+        updateAttributeValue(passwordInput, 'placeholder', mapping.password, english.password, isEnglish || passwordEdited);
+        updateAttributeValue(passwordInput, 'aria-label', mapping.password, english.password, isEnglish || passwordEdited);
       }
-      if (passwordLabel && mapping.password) {
-        passwordLabel.textContent = mapping.password;
-      }
+      updateTextContent(passwordLabel, mapping.password, english.password, isEnglish);
 
       const submitBtn = loginPopup.querySelector('.login-popup__submit');
-      if (submitBtn && mapping.signIn && !submitBtn.disabled) {
-        submitBtn.textContent = mapping.signIn;
+      if (submitBtn && !submitBtn.disabled) {
+        updateTextContent(submitBtn, mapping.signIn, english.signIn, isEnglish);
       }
 
       const registerLink = loginPopup.querySelector('[data-login-register]');
-      updateLinkContent(registerLink, mapping.register, mapping.registerAria);
+      updateLinkContent(registerLink, mapping.register, mapping.registerAria, english.register, isEnglish);
 
       const logoutBtn = loginPopup.querySelector('.login-popup__logout');
-      if (logoutBtn && mapping.logOut) {
-        logoutBtn.textContent = mapping.logOut;
-      }
+      updateTextContent(logoutBtn, mapping.logOut, english.logOut, isEnglish);
     }
 
     document.querySelectorAll('a[data-login-forgot]').forEach(function(forgotLink) {
-      updateLinkContent(forgotLink, mapping.forgotPassword, mapping.forgotPassword);
+      updateLinkContent(forgotLink, mapping.forgotPassword, mapping.forgotPassword, english.forgotPassword, isEnglish);
     });
 
     const searchInput = navRoot.querySelector('.nav-search__input, .nav-search input[type="search"]');
     if (searchInput) {
-      if (mapping.searchPlaceholder) {
-        searchInput.setAttribute('placeholder', mapping.searchPlaceholder);
-      }
-      if (mapping.searchAria) {
-        searchInput.setAttribute('aria-label', mapping.searchAria);
-      }
+      const searchOrig = getOriginalState(searchInput);
+      const searchPlaceholderEdited = Boolean(searchOrig && isDomEdited(searchOrig.placeholder, english.searchPlaceholder));
+      updateAttributeValue(searchInput, 'placeholder', mapping.searchPlaceholder, english.searchPlaceholder, isEnglish || searchPlaceholderEdited);
+      updateAttributeValue(searchInput, 'aria-label', mapping.searchAria, english.searchAria, isEnglish);
     }
 
     const searchLabel = navRoot.querySelector('.nav-search label');
-    if (searchLabel && mapping.searchAria) {
-      searchLabel.textContent = mapping.searchAria;
-    }
+    updateTextContent(searchLabel, mapping.searchAria, english.searchAria, isEnglish);
 
     const menuLabel = navRoot.querySelector('.nav-toggle .sr-only');
-    if (menuLabel && mapping.menu) {
-      menuLabel.textContent = mapping.menu;
-    }
+    updateTextContent(menuLabel, mapping.menu, english.menu, isEnglish);
 
     const hiddenNavList = navRoot.querySelector('.nav-links');
     if (hiddenNavList) {
@@ -420,29 +499,29 @@
       listAnchors.forEach(function(anchor) {
         const href = anchor.getAttribute('href');
         if (href === 'index.html') {
-          updateLinkContent(anchor, mapping.home, mapping.homeAria);
+          updateLinkContent(anchor, mapping.home, mapping.homeAria, english.home, isEnglish);
         } else if (href === 'about-us-and-partners.html') {
-          updateLinkContent(anchor, mapping.aboutUsPartners, mapping.aboutUsPartnersAria);
+          updateLinkContent(anchor, mapping.aboutUsPartners, mapping.aboutUsPartnersAria, english.aboutUsPartners, isEnglish);
         } else if (href === 'hotel-chains.html') {
-          updateLinkContent(anchor, mapping.hotelChains, mapping.hotelChainsAria);
+          updateLinkContent(anchor, mapping.hotelChains, mapping.hotelChainsAria, english.hotelChains, isEnglish);
         } else if (href === 'culture-blog.html') {
-          updateLinkContent(anchor, mapping.cultureBlog, mapping.cultureBlogAria);
+          updateLinkContent(anchor, mapping.cultureBlog, mapping.cultureBlogAria, english.cultureBlog, isEnglish);
         } else if (href === 'environmentalmission.html') {
-          updateLinkContent(anchor, mapping.environmentMission, mapping.environmentMissionAria);
+          updateLinkContent(anchor, mapping.environmentMission, mapping.environmentMissionAria, english.environmentMission, isEnglish);
         } else if (href === 'about-ecotourism.html') {
-          updateLinkContent(anchor, mapping.aboutEcoTourism, mapping.aboutEcoTourismAria);
+          updateLinkContent(anchor, mapping.aboutEcoTourism, mapping.aboutEcoTourismAria, english.aboutEcoTourism, isEnglish);
         } else if (href === 'html/tours/index.html') {
-          updateLinkContent(anchor, mapping.ruralTours, mapping.ruralToursAria);
+          updateLinkContent(anchor, mapping.ruralTours, mapping.ruralToursAria, english.ruralTours, isEnglish);
         } else if (href === 'crypto-reliability.html') {
-          updateLinkContent(anchor, mapping.reliableBlockchain, mapping.reliableBlockchainAria);
+          updateLinkContent(anchor, mapping.reliableBlockchain, mapping.reliableBlockchainAria, english.reliableBlockchain, isEnglish);
         } else if (href === '#contact' || href === 'index.html#contact' || href === 'contact.html') {
-          updateLinkContent(anchor, mapping.contact, mapping.contactAria);
+          updateLinkContent(anchor, mapping.contact, mapping.contactAria, english.contact, isEnglish);
         } else if (href === 'login.html') {
-          updateLinkContent(anchor, mapping.login, mapping.loginAria);
+          updateLinkContent(anchor, mapping.login, mapping.loginAria, english.login, isEnglish);
         } else if (href === 'account.html') {
-          updateLinkContent(anchor, mapping.account, mapping.accountAria);
+          updateLinkContent(anchor, mapping.account, mapping.accountAria, english.account, isEnglish);
         } else if (href === 'register.html' || href === 'personal-register.html' || href === 'business-register.html') {
-          updateLinkContent(anchor, mapping.register, mapping.registerAria);
+          updateLinkContent(anchor, mapping.register, mapping.registerAria, english.register, isEnglish);
         }
       });
     }
