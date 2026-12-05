@@ -2467,8 +2467,7 @@ main {
 
 /* Inset readable page copy slightly toward the centre (not flush left) */
 main.content,
-section.content,
-#boreal-travel {
+section.content {
   max-width: min(var(--max-width), 56rem);
   margin-left: auto;
   margin-right: auto;
@@ -2477,22 +2476,26 @@ section.content,
   box-sizing: border-box;
 }
 
+/* Homepage travel section: use the full content width so index.html
+   edits to this block are visibly wider than other article pages. */
 #boreal-travel {
-  max-width: min(var(--max-width), 48rem);
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
   padding-top: 1.5rem;
   padding-bottom: 2.5rem;
-  padding-left: clamp(2rem, 10vw, 5.5rem);
-  padding-right: clamp(2rem, 10vw, 5.5rem);
+  padding-left: clamp(1rem, 2.5vw, 1.5rem);
+  padding-right: clamp(1rem, 2.5vw, 1.5rem);
+  box-sizing: border-box;
 }
 
 #boreal-travel #boreal-heading,
-#boreal-travel #boreal-intro,
-#boreal-travel #boreal-outro {
+#boreal-travel #boreal-intro {
   text-align: center;
 }
 
 #boreal-travel ul {
-  max-width: 40rem;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
