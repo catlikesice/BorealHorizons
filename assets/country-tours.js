@@ -446,8 +446,8 @@
       id: 'united-kingdom',
       name: 'United Kingdom',
       page: 'html/tours/united-kingdom.html',
-      summary: 'Highland forests, Lake District fells, Kielder, and Lancashire hills. Scotland, Northeast England, and Northwest England are listed together.',
-      intro: 'United Kingdom rural tours cover the Scottish Highlands, Northeast England, and Northwest England: Cairngorm forest, Loch Lomond’s conservation village, Skye, Ullapool, Kielder Forest, the Northumberland hills, the Lake District, and the Forest of Bowland.',
+      summary: 'Highland forests, Lake District fells, and Kielder. Scotland, Northeast England, and Northwest England are listed together.',
+      intro: 'United Kingdom rural tours cover the Scottish Highlands, Northeast England, and Northwest England: Cairngorm forest, Loch Lomond’s conservation village, Skye, Ullapool, Kielder Forest, the Northumberland hills, and the Lake District.',
       tours: [
         {
           id: 'uk-aviemore',
@@ -518,26 +518,6 @@
           description: 'Walk the Windermere shore from Bowness toward the steamer piers, with the fells across the water.',
           stayUrl: 'html/cities/northwest-england/windermere.html',
           stayLabel: 'Stays in Windermere'
-        },
-        {
-          id: 'uk-keswick',
-          name: 'Keswick and Derwentwater',
-          place: 'Keswick',
-          rural: true,
-          detail: 'Full day · lake and fells',
-          description: 'Start in Keswick market square and follow the path around Derwentwater toward the Borrowdale fells.',
-          stayUrl: 'html/cities/northwest-england/keswick.html',
-          stayLabel: 'Stays in Keswick'
-        },
-        {
-          id: 'uk-bowland',
-          name: 'Forest of Bowland fells',
-          place: 'Forest of Bowland',
-          rural: true,
-          detail: 'Full day · fell and river valleys',
-          description: 'Walk the Hodder Valley and open fell in the Forest of Bowland, with Pendle Hill on the southern edge.',
-          stayUrl: 'html/cities/northwest-england/forest-of-bowland.html',
-          stayLabel: 'Stays in the Forest of Bowland'
         }
       ]
     }

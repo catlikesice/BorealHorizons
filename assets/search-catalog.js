@@ -154,22 +154,6 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
-      "name": "Forest of Bowland",
-      "city": "Forest of Bowland",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/forest-of-bowland.html",
-      "description": "Browse hotels in Forest of Bowland, Northwest England."
-    },
-    {
-      "type": "city",
-      "name": "Forfar",
-      "city": "Forfar",
-      "country": "Scotland",
-      "url": "html/cities/scotland/forfar.html",
-      "description": "Browse hotels in Forfar, Scotland."
-    },
-    {
-      "type": "city",
       "name": "Fort William",
       "city": "Fort William",
       "country": "Scotland",
@@ -290,14 +274,6 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
-      "name": "Keswick",
-      "city": "Keswick",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/keswick.html",
-      "description": "Browse hotels in Keswick, Northwest England."
-    },
-    {
-      "type": "city",
       "name": "Kielder Forest",
       "city": "Kielder Forest",
       "country": "Northeast England",
@@ -343,14 +319,6 @@ window.SEARCH_CATALOG = {
       "country": "Northwest England",
       "url": "html/cities/northwest-england/lake-district-national-park.html",
       "description": "Browse hotels in Lake District National Park, Northwest England."
-    },
-    {
-      "type": "city",
-      "name": "Lancaster",
-      "city": "Lancaster",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/lancaster.html",
-      "description": "Browse hotels in Lancaster, Northwest England."
     },
     {
       "type": "city",
@@ -503,14 +471,6 @@ window.SEARCH_CATALOG = {
       "country": "Estonia",
       "url": "html/cities/estonia/pärnu.html",
       "description": "Browse hotels in Pärnu, Estonia."
-    },
-    {
-      "type": "city",
-      "name": "Perth",
-      "city": "Perth",
-      "country": "Scotland",
-      "url": "html/cities/scotland/perth.html",
-      "description": "Browse hotels in Perth, Scotland."
     },
     {
       "type": "city",
@@ -1391,72 +1351,6 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "hotel",
-      "name": "Inn at Whitewell",
-      "city": "Forest of Bowland",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/inn-at-whitewell.html",
-      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
-      "price": "0.08 ETH / night",
-      "priceEth": 0.08,
-      "description": "Riverside inn in the Hodder Valley, inside the Forest of Bowland."
-    },
-    {
-      "type": "hotel",
-      "name": "The Parkers Arms",
-      "city": "Forest of Bowland",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/the-parkers-arms.html",
-      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
-      "price": "0.07 ETH / night",
-      "priceEth": 0.07,
-      "description": "Village inn at Newton-in-Bowland, a base for the fells and the Trough of Bowland."
-    },
-    {
-      "type": "hotel",
-      "name": "The Assheton Arms",
-      "city": "Forest of Bowland",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/the-assheton-arms.html",
-      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
-      "price": "0.06 ETH / night",
-      "priceEth": 0.06,
-      "description": "Stone inn in Downham, below Pendle Hill on the edge of the Forest of Bowland."
-    },
-    {
-      "type": "hotel",
-      "name": "The Royal Hotel",
-      "city": "Forfar",
-      "country": "Scotland",
-      "url": "html/cities/scotland/forfar-royal-hotel.html",
-      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
-      "price": "0.07 ETH / night",
-      "priceEth": 0.07,
-      "description": "Town hotel on Castle Street in Forfar, in the county town of Angus."
-    },
-    {
-      "type": "hotel",
-      "name": "The Stag Hotel",
-      "city": "Forfar",
-      "country": "Scotland",
-      "url": "html/cities/scotland/the-stag-hotel.html",
-      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
-      "price": "0.06 ETH / night",
-      "priceEth": 0.06,
-      "description": "High Street hotel in Forfar, close to the shops and the county buildings."
-    },
-    {
-      "type": "hotel",
-      "name": "Forfar Loch House",
-      "city": "Forfar",
-      "country": "Scotland",
-      "url": "html/cities/scotland/forfar-loch-house.html",
-      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
-      "price": "0.08 ETH / night",
-      "priceEth": 0.08,
-      "description": "Shore house on Forfar Loch, a short walk from the town centre."
-    },
-    {
-      "type": "hotel",
       "name": "Alexandra Hotel",
       "city": "Fort William",
       "country": "Scotland",
@@ -1919,39 +1813,6 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "hotel",
-      "name": "Inn on the Square",
-      "city": "Keswick",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/inn-on-the-square.html",
-      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
-      "price": "0.08 ETH / night",
-      "priceEth": 0.08,
-      "description": "Town-square hotel in Keswick, a short walk from Derwentwater and the fells."
-    },
-    {
-      "type": "hotel",
-      "name": "Skiddaw Hotel",
-      "city": "Keswick",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/skiddaw-hotel.html",
-      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
-      "price": "0.07 ETH / night",
-      "priceEth": 0.07,
-      "description": "Market-square hotel under Skiddaw, in the centre of Keswick."
-    },
-    {
-      "type": "hotel",
-      "name": "The Keswick Country House Hotel",
-      "city": "Keswick",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/the-keswick-country-house-hotel.html",
-      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
-      "price": "0.06 ETH / night",
-      "priceEth": 0.06,
-      "description": "Victorian house hotel on the edge of Keswick, looking toward Derwentwater."
-    },
-    {
-      "type": "hotel",
       "name": "Leaplish Waterside",
       "city": "Kielder Forest",
       "country": "Northeast England",
@@ -2136,39 +1997,6 @@ window.SEARCH_CATALOG = {
       "price": "0.06 ETH / night",
       "priceEth": 0.06,
       "description": "Mountain inn at the head of Wasdale, under Scafell Pike."
-    },
-    {
-      "type": "hotel",
-      "name": "Lancaster House Hotel",
-      "city": "Lancaster",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/lancaster-house-hotel.html",
-      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
-      "price": "0.07 ETH / night",
-      "priceEth": 0.07,
-      "description": "Parkland hotel beside Lancaster University, a short ride from the castle and the quay."
-    },
-    {
-      "type": "hotel",
-      "name": "The Borough",
-      "city": "Lancaster",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/the-borough.html",
-      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
-      "price": "0.06 ETH / night",
-      "priceEth": 0.06,
-      "description": "Townhouse hotel on Dalton Square in Lancaster, below the castle hill."
-    },
-    {
-      "type": "hotel",
-      "name": "Premier Inn Lancaster Central",
-      "city": "Lancaster",
-      "country": "Northwest England",
-      "url": "html/cities/northwest-england/premier-inn-lancaster-central.html",
-      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
-      "price": "0.05 ETH / night",
-      "priceEth": 0.05,
-      "description": "City hotel near Lancaster station, a short walk from the canal and the castle."
     },
     {
       "type": "hotel",
@@ -2741,39 +2569,6 @@ window.SEARCH_CATALOG = {
       "price": "0.04 ETH / night",
       "priceEth": 0.04,
       "description": "Modern hotel near the city park offering comfortable rooms and easy access to local attractions and concert venues."
-    },
-    {
-      "type": "hotel",
-      "name": "Parklands Hotel",
-      "city": "Perth",
-      "country": "Scotland",
-      "url": "html/cities/scotland/parklands-hotel.html",
-      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
-      "price": "0.09 ETH / night",
-      "priceEth": 0.09,
-      "description": "Country-house hotel in parkland above the South Inch, a short walk from the city centre."
-    },
-    {
-      "type": "hotel",
-      "name": "Salutation Hotel",
-      "city": "Perth",
-      "country": "Scotland",
-      "url": "html/cities/scotland/salutation-hotel.html",
-      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
-      "price": "0.07 ETH / night",
-      "priceEth": 0.07,
-      "description": "Historic coaching inn on South Street, among Scotland’s oldest hotels."
-    },
-    {
-      "type": "hotel",
-      "name": "Royal George Hotel",
-      "city": "Perth",
-      "country": "Scotland",
-      "url": "html/cities/scotland/royal-george-hotel.html",
-      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
-      "price": "0.06 ETH / night",
-      "priceEth": 0.06,
-      "description": "Riverside hotel on Tay Street, looking across the Tay toward the bridges."
     },
     {
       "type": "hotel",

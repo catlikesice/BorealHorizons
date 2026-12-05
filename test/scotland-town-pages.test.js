@@ -39,12 +39,6 @@ const DESTINATIONS = [
     hotels: ['Cairngorm Hotel', 'Rothiemurchus Lodge', 'Spey Valley Hotel']
   },
   {
-    city: 'Perth',
-    query: 'perth',
-    url: 'html/cities/scotland/perth.html',
-    hotels: ['Parklands Hotel', 'Salutation Hotel', 'Royal George Hotel']
-  },
-  {
     city: 'Pitlochry',
     query: 'pitlochry',
     url: 'html/cities/scotland/pitlochry.html',
@@ -71,16 +65,10 @@ const DESTINATIONS = [
     url: 'html/cities/scotland/arbroath.html',
     section: 'boreal-arbroath-title',
     hotels: ['Hotel Seaforth', 'The Townhouse Hotel', 'Cliffburn Hotel']
-  },
-  {
-    city: 'Forfar',
-    query: 'forfar',
-    url: 'html/cities/scotland/forfar.html',
-    hotels: ['The Royal Hotel', 'The Stag Hotel', 'Forfar Loch House']
   }
 ];
 
-test('Ullapool, St Andrews, Aviemore, Perth, Pitlochry, Loch Lomond National Park, Benbecula, Arbroath, and Forfar are on the HTML city list and in search', () => {
+test('Ullapool, St Andrews, Aviemore, Pitlochry, Loch Lomond National Park, Benbecula, and Arbroath are on the HTML city list and in search', () => {
   const catalog = loadCatalog();
   const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const db = openSearchDatabase();
@@ -128,5 +116,13 @@ test('Ullapool, St Andrews, Aviemore, Perth, Pitlochry, Loch Lomond National Par
     if (destination.section) {
       assert.match(indexHtml, new RegExp('id="' + destination.section + '"'));
     }
+  });
+
+  ['Perth', 'Forfar'].forEach((cityName) => {
+    assert.equal(
+      catalog.cities.some((item) => item.city === cityName),
+      false,
+      cityName + ' should not remain in the search catalog after the homepage removal'
+    );
   });
 });

@@ -24,32 +24,16 @@ const DESTINATIONS = [
     hotels: ['Lakeside Hotel Windermere', 'The Old England Hotel', 'Burnside Hotel']
   },
   {
-    city: 'Keswick',
-    query: 'keswick',
-    url: 'html/cities/northwest-england/keswick.html',
-    hotels: ['Inn on the Square', 'Skiddaw Hotel', 'The Keswick Country House Hotel']
-  },
-  {
     city: 'Lake District National Park',
     query: 'lake district',
     url: 'html/cities/northwest-england/lake-district-national-park.html',
     hotels: ['Langdale Chase Hotel', 'The Borrowdale Hotel', 'Wasdale Head Inn']
-  },
-  {
-    city: 'Lancaster',
-    query: 'lancaster',
-    url: 'html/cities/northwest-england/lancaster.html',
-    hotels: ['Lancaster House Hotel', 'The Borough', 'Premier Inn Lancaster Central']
-  },
-  {
-    city: 'Forest of Bowland',
-    query: 'bowland',
-    url: 'html/cities/northwest-england/forest-of-bowland.html',
-    hotels: ['Inn at Whitewell', 'The Parkers Arms', 'The Assheton Arms']
   }
 ];
 
-test('Northwest England Lake District and Lancashire places are listing pages and searchable', () => {
+const REMOVED_FROM_SEARCH = ['Keswick', 'Lancaster', 'Forest of Bowland'];
+
+test('Northwest England Windermere and Lake District National Park are listing pages and searchable', () => {
   const catalog = loadCatalog();
   const db = openSearchDatabase();
 
@@ -93,5 +77,13 @@ test('Northwest England Lake District and Lancashire places are listing pages an
     destination.hotels.forEach((name) => {
       assert.ok(found.hotels.some((hotel) => hotel.name === name), name);
     });
+  });
+
+  REMOVED_FROM_SEARCH.forEach((cityName) => {
+    assert.equal(
+      catalog.cities.some((item) => item.city === cityName),
+      false,
+      cityName + ' should not remain in the search catalog after the homepage removal'
+    );
   });
 });

@@ -144,8 +144,13 @@ test('html/cities/denmark/scandic-copenhagen.html shares Scandic Palace Hotel ex
 
 test('every city-page hotel has stay, experience, and transport extras', () => {
   const { listCityPages, hotelsFor } = require('../lib/city-pages');
+  const { loadStaticCatalog } = require('../lib/search-db');
+  const catalogCities = new Set(loadStaticCatalog().cities.map((city) => city.city));
   let checked = 0;
   listCityPages().forEach((page) => {
+    if (!catalogCities.has(page.city_name)) {
+      return;
+    }
     hotelsFor(page.page_url).forEach((hotel) => {
       const offer = listAddons({ hotel: hotel.name, city: page.city_name, page: page.page_url });
       const categories = new Set(offer.addons.map((addon) => addon.category));

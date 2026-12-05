@@ -387,7 +387,7 @@ test('homepage travel section uses the full content width in styles.css', () => 
   assert.doesNotMatch(css, /#boreal-travel\s*\{[^}]*max-width:\s*min\(var\(--max-width\),\s*48rem\)/s);
 });
 
-test('homepage travel content no longer names the removed Perth-area destinations', () => {
+test('homepage travel content no longer names the removed destinations', () => {
   const travelStart = indexHtml.indexOf('id="boreal-travel"');
   const scriptStart = indexHtml.indexOf('// Translation data for supported languages');
   assert.notEqual(travelStart, -1);
@@ -401,4 +401,16 @@ test('homepage travel content no longer names the removed Perth-area destination
   assert.doesNotMatch(travelHtml, /Forest of Bowland/i);
   assert.doesNotMatch(travelHtml, /id="boreal-perth-/);
   assert.doesNotMatch(travelHtml, /id="boreal-forfar-/);
+});
+
+test('search catalog no longer lists the destinations removed from the homepage', () => {
+  const source = fs.readFileSync(path.join(root, 'assets/search-catalog.js'), 'utf8');
+  const context = { window: {} };
+  vm.runInNewContext(source, context);
+  const catalog = context.window.SEARCH_CATALOG;
+  const removed = ['Perth', 'Forfar', 'Keswick', 'Lancaster', 'Forest of Bowland'];
+  removed.forEach((cityName) => {
+    assert.equal(catalog.cities.some((item) => item.city === cityName), false, cityName);
+    assert.equal(catalog.hotels.some((item) => item.city === cityName), false, cityName + ' hotels');
+  });
 });

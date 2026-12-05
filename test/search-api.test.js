@@ -407,7 +407,8 @@ test('United Kingdom tour search includes Scotland and Northeast England', async
   const body = await response.json();
   assert.ok(body.tours.some((tour) => tour.city === 'Kirkwall' && tour.country === 'Scotland'));
   assert.ok(body.tours.some((tour) => tour.city === 'Durham' && tour.country === 'Northeast England'));
-  assert.ok(body.tours.some((tour) => tour.city === 'Keswick' && tour.country === 'Northwest England'));
+  assert.ok(body.tours.some((tour) => tour.city === 'Windermere' && tour.country === 'Northwest England'));
+  assert.equal(body.tours.some((tour) => tour.city === 'Keswick'), false);
   assert.ok(body.tours.every((tour) => (
     tour.country === 'Scotland' ||
     tour.country === 'Northeast England' ||
@@ -420,7 +421,8 @@ test('United Kingdom tour search includes Scotland and Northeast England', async
   const labels = await labelsResponse.json();
   assert.ok(labels.labels.includes('Kirkwall walking tour — Kirkwall'));
   assert.ok(labels.labels.includes('Durham walking tour — Durham'));
-  assert.ok(labels.labels.includes('Keswick walking tour — Keswick'));
+  assert.ok(labels.labels.includes('Windermere walking tour — Windermere'));
+  assert.equal(labels.labels.includes('Keswick walking tour — Keswick'), false);
   assert.equal(labels.labels.includes('Faxaflói whale watching — Reykjavík'), false);
 });
 
@@ -479,7 +481,8 @@ test('a country with no tour text lists that country', async () => {
   const uk = await unitedKingdom.json();
   assert.ok(uk.tours.some((tour) => tour.city === 'Kirkwall' && tour.country === 'Scotland'));
   assert.ok(uk.tours.some((tour) => tour.city === 'Durham' && tour.country === 'Northeast England'));
-  assert.ok(uk.tours.some((tour) => tour.city === 'Keswick' && tour.country === 'Northwest England'));
+  assert.ok(uk.tours.some((tour) => tour.city === 'Windermere' && tour.country === 'Northwest England'));
+  assert.equal(uk.tours.some((tour) => tour.city === 'Keswick'), false);
   assert.equal(uk.tours.some((tour) => tour.country === 'Iceland'), false);
 });
 
