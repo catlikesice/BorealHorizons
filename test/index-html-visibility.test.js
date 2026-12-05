@@ -375,4 +375,14 @@ test('deployment config disables Jekyll processing and sets no-cache on static H
   assert.equal(fs.existsSync(path.join(root, '.nojekyll')), true, '.nojekyll should exist at repo root');
   assert.match(serverSource, /filePath\.endsWith\('\.html'\)/);
   assert.match(serverSource, /Cache-Control.*no-cache/);
+  assert.match(indexHtml, /http-equiv="Cache-Control"/i);
+  assert.match(indexHtml, /styles\.css\?v=/);
+  assert.match(indexHtml, /assets\/nav-translations\.js\?v=/);
+});
+
+test('homepage travel section uses the full content width in styles.css', () => {
+  const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.match(css, /#boreal-travel\s*\{[^}]*max-width:\s*var\(--max-width\)/s);
+  assert.match(css, /#boreal-travel ul\s*\{[^}]*max-width:\s*none/s);
+  assert.doesNotMatch(css, /#boreal-travel\s*\{[^}]*max-width:\s*min\(var\(--max-width\),\s*48rem\)/s);
 });
