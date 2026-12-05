@@ -386,3 +386,19 @@ test('homepage travel section uses the full content width in styles.css', () => 
   assert.match(css, /#boreal-travel ul\s*\{[^}]*max-width:\s*none/s);
   assert.doesNotMatch(css, /#boreal-travel\s*\{[^}]*max-width:\s*min\(var\(--max-width\),\s*48rem\)/s);
 });
+
+test('homepage travel content no longer names the removed Perth-area destinations', () => {
+  const travelStart = indexHtml.indexOf('id="boreal-travel"');
+  const scriptStart = indexHtml.indexOf('// Translation data for supported languages');
+  assert.notEqual(travelStart, -1);
+  assert.notEqual(scriptStart, -1);
+  const travelHtml = indexHtml.slice(travelStart, scriptStart);
+  assert.doesNotMatch(travelHtml, /\bPerth\b/i);
+  assert.doesNotMatch(travelHtml, /\bPerthshire\b/i);
+  assert.doesNotMatch(travelHtml, /\bForfar\b/i);
+  assert.doesNotMatch(travelHtml, /\bKeswick\b/i);
+  assert.doesNotMatch(travelHtml, /\bLancaster\b/i);
+  assert.doesNotMatch(travelHtml, /Forest of Bowland/i);
+  assert.doesNotMatch(travelHtml, /id="boreal-perth-/);
+  assert.doesNotMatch(travelHtml, /id="boreal-forfar-/);
+});
