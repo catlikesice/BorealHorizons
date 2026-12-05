@@ -16,7 +16,7 @@ Levi, Voss, Geilo, Sälen, Ylläs, Hemsedal, Skagen, and Ruka-Kuusamo are catalo
 
 Keflavík, Ísafjörður, Vestmannaeyjar, and Sauðárkrókur are catalog cities. Their listing files are `keflavík.html`, `ísafjörður.html`, `vestmannaeyjar.html`, and `sauðárkrókur.html`, and the same documents are stored in `city-pages.sql`.
 
-Ullapool, St Andrews, Aviemore, Perth, Pitlochry, Benbecula, Arbroath, and Forfar are catalog cities. Their listing files are `ullapool.html`, `st-andrews.html`, `aviemore.html`, `perth.html`, `pitlochry.html`, `benbecula.html`, `arbroath.html`, and `forfar.html`, and the same documents are stored in `city-pages.sql`.
+Ullapool, St Andrews, Aviemore, Pitlochry, Benbecula, and Arbroath are catalog cities. Their listing files are `ullapool.html`, `st-andrews.html`, `aviemore.html`, `pitlochry.html`, `benbecula.html`, and `arbroath.html`, and the same documents are stored in `city-pages.sql`.
 
 Alnwick and Northumberland National Park are catalog places in Northeast England. Their listing files are `alnwick.html` and `northumberland-national-park.html`, and the same documents are stored in `city-pages.sql`.
 
@@ -24,7 +24,7 @@ Durham is a catalog city in Northeast England. Its listing file is `durham.html`
 
 Hartlepool and Kielder Forest are catalog places in Northeast England. Their listing files are `html/cities/northeast-england/hartlepool.html` and `html/cities/northeast-england/kielder-forest.html`, and the same documents are stored in `city-pages.sql`.
 
-Windermere, Keswick, Lake District National Park, Lancaster, and Forest of Bowland are catalog places in Northwest England. Their listing files are under `html/cities/northwest-england/`, and the same documents are stored in `city-pages.sql`.
+Windermere and Lake District National Park are catalog places in Northwest England. Their listing files are under `html/cities/northwest-england/`, and the same documents are stored in `city-pages.sql`.
 
 Loch Lomond National Park is a catalog destination. Its listing file is `loch-lomond.html`, and the same document is stored in `city-pages.sql`.
 

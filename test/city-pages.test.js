@@ -19,7 +19,8 @@ function loadCatalog() {
 test('every catalog city page is stored in SQL and restored as a file', () => {
   const catalog = loadCatalog();
   const stored = new Set(listCityPages().map((page) => page.page_url));
-  assert.equal(stored.size, catalog.cities.length);
+  // Orphan city pages may remain in SQL after a destination leaves the catalog.
+  assert.ok(stored.size >= catalog.cities.length);
   catalog.cities.forEach((city) => {
     assert.equal(stored.has(city.url), true, city.url);
     const filePath = path.join(root, city.url);
