@@ -523,6 +523,231 @@
     }
   ];
 
+  var tourFacts = {
+    'aland-kastelholm': {
+      pickup: 'Kastelholm Castle Inn lobby',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'aland-bomarsund': {
+      pickup: 'Bomarsund Fortress House entrance',
+      pricePerson: '0.012 ETH / person',
+      duration: '2 hours'
+    },
+    'aland-archipelago': {
+      pickup: 'Mariehamn west harbour ferry quay',
+      pricePerson: '0.035 ETH / person',
+      duration: 'Full day'
+    },
+    'denmark-skagen': {
+      pickup: 'Skagen railway station forecourt',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'denmark-wadden': {
+      pickup: 'Esbjerg harbour nature centre',
+      pricePerson: '0.015 ETH / person',
+      duration: '3 hours'
+    },
+    'estonia-viljandi': {
+      pickup: 'Viljandi lake path trailhead',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'estonia-parnu-coast': {
+      pickup: 'Pärnu beach promenade meeting point',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'faroe-gjogv': {
+      pickup: 'Gjógv Guesthouse terrace',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'faroe-saksun': {
+      pickup: 'Saksun turf-house car park',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'faroe-mykines': {
+      pickup: 'Sørvágur boat quay for Mykines',
+      pricePerson: '0.04 ETH / person',
+      duration: 'Full day'
+    },
+    'faroe-nolsoy': {
+      pickup: 'Tórshavn ferry terminal for Nólsoy',
+      pricePerson: '0.022 ETH / person',
+      duration: 'Half day'
+    },
+    'finland-levi': {
+      pickup: 'Levi village gondola base',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'finland-yllas': {
+      pickup: 'Ylläsjärvi village shop square',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'finland-ruka': {
+      pickup: 'Ruka ski village information point',
+      pricePerson: '0.035 ETH / person',
+      duration: 'Full day'
+    },
+    'greenland-ilulissat-icefjord': {
+      pickup: 'Ilulissat museum boardwalk gate',
+      pricePerson: '0.025 ETH / person',
+      duration: 'Half day'
+    },
+    'greenland-disko-bay': {
+      pickup: 'Ilulissat small-boat harbour',
+      pricePerson: '0.045 ETH / person',
+      duration: 'Half day'
+    },
+    'iceland-isafjordur': {
+      pickup: 'Ísafjörður harbour visitor centre',
+      pricePerson: '0.038 ETH / person',
+      duration: 'Full day'
+    },
+    'iceland-saudarkrokur': {
+      pickup: 'Sauðárkrókur town square',
+      pricePerson: '0.022 ETH / person',
+      duration: 'Half day'
+    },
+    'iceland-vestmannaeyjar': {
+      pickup: 'Landeyjahöfn ferry terminal',
+      pricePerson: '0.04 ETH / person',
+      duration: 'Full day'
+    },
+    'latvia-bauska-castle': {
+      pickup: 'Bauska Castle ticket office',
+      pricePerson: '0.016 ETH / person',
+      duration: 'Guided visit'
+    },
+    'latvia-zemgale-meadows': {
+      pickup: 'Bauska riverside car park',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'lithuania-nida': {
+      pickup: 'Nida marina promenade',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'lithuania-trakai': {
+      pickup: 'Trakai Lake House jetty path',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'lithuania-druskininkai': {
+      pickup: 'Druskininkai spa park entrance',
+      pricePerson: '0.018 ETH / person',
+      duration: 'Half day'
+    },
+    'norway-geilo': {
+      pickup: 'Geilo railway station plaza',
+      pricePerson: '0.035 ETH / person',
+      duration: 'Full day'
+    },
+    'norway-hemsedal': {
+      pickup: 'Hemsedal village centre bus stop',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'norway-voss': {
+      pickup: 'Voss station tourist office',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'svalbard-ny-alesund': {
+      pickup: 'Ny-Ålesund polar lodge quay',
+      pricePerson: '0.03 ETH / person',
+      duration: 'Half day'
+    },
+    'svalbard-pyramiden': {
+      pickup: 'Longyearbyen boat quay for Pyramiden',
+      pricePerson: '0.048 ETH / person',
+      duration: 'Half day'
+    },
+    'svalbard-barentsburg': {
+      pickup: 'Barentsburg guesthouse harbour steps',
+      pricePerson: '0.028 ETH / person',
+      duration: 'Half day'
+    },
+    'sweden-abisko': {
+      pickup: 'Abisko tourist station trailhead',
+      pricePerson: '0.022 ETH / person',
+      duration: 'Half day'
+    },
+    'sweden-jukkasjarvi': {
+      pickup: 'Jukkasjärvi icehotel reception',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'sweden-salen': {
+      pickup: 'Sälen village ski-bus stop',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'uk-aviemore': {
+      pickup: 'Aviemore railway station forecourt',
+      pricePerson: '0.035 ETH / person',
+      duration: 'Full day'
+    },
+    'uk-loch-lomond': {
+      pickup: 'Luss village pier car park',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'uk-skye': {
+      pickup: 'Dunvegan Castle Hotel courtyard',
+      pricePerson: '0.038 ETH / person',
+      duration: 'Full day'
+    },
+    'uk-ullapool': {
+      pickup: 'Ullapool harbour clock tower',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    },
+    'uk-kielder': {
+      pickup: 'Kielder village visitor centre',
+      pricePerson: '0.032 ETH / person',
+      duration: 'Full day'
+    },
+    'uk-northumberland': {
+      pickup: 'Northumberland National Park visitor centre',
+      pricePerson: '0.035 ETH / person',
+      duration: 'Full day'
+    },
+    'uk-windermere': {
+      pickup: 'Bowness steamer pier meeting point',
+      pricePerson: '0.02 ETH / person',
+      duration: 'Half day'
+    }
+  };
+
+  function defaultDuration(detail) {
+    return String(detail || '').split(/\s*·\s*/)[0].trim() || 'Half day';
+  }
+
+  function defaultPrice(duration) {
+    var key = String(duration || '').toLowerCase();
+    if (key.indexOf('2 hour') !== -1) return '0.012 ETH / person';
+    if (key.indexOf('3 hour') !== -1) return '0.015 ETH / person';
+    if (key.indexOf('guided') !== -1) return '0.016 ETH / person';
+    if (key.indexOf('full day') !== -1) return '0.035 ETH / person';
+    return '0.02 ETH / person';
+  }
+
+  countries.forEach(function (country) {
+    (country.tours || []).forEach(function (tour) {
+      var facts = tourFacts[tour.id] || {};
+      tour.duration = facts.duration || defaultDuration(tour.detail);
+      tour.pickup = facts.pickup || ('Meeting point in ' + tour.place);
+      tour.pricePerson = facts.pricePerson || defaultPrice(tour.duration);
+    });
+  });
+
   function get(id) {
     var key = String(id || '').trim().toLowerCase();
     for (var i = 0; i < countries.length; i += 1) {

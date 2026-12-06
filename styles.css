@@ -5159,6 +5159,52 @@ body:has(.trip-builder) {
   letter-spacing: 0.02em;
 }
 
+.tour-card__view {
+  margin-top: 0.85rem;
+}
+
+.tour-card__view > summary.tour-card__view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.tour-card__view > summary.tour-card__view-btn::-webkit-details-marker {
+  display: none;
+}
+
+.tour-card__view > summary.tour-card__view-btn::marker {
+  content: '';
+}
+
+.tour-card__facts {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.85rem 0 0;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid rgba(35, 68, 26, 0.14);
+}
+
+.tour-card__fact {
+  margin: 0;
+}
+
+.tour-card__fact dt {
+  margin: 0 0 0.15rem;
+  color: #23441a;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+}
+
+.tour-card__fact dd {
+  margin: 0;
+  color: #335a2d;
+}
+
 .tour-interest {
   margin-top: 0.4rem;
 }

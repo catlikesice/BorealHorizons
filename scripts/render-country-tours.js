@@ -209,6 +209,7 @@ function interestForm(country) {
 }
 
 function tourCard(tour) {
+  const detailsId = 'tour-details-' + tour.id;
   return [
     '          <li class="tour-card tour-card--rural">',
     '            <p class="tour-card__badge">Rural location</p>',
@@ -216,6 +217,23 @@ function tourCard(tour) {
     '            <p class="tour-card__meta">' + escapeHtml(tour.place) + ' · ' + escapeHtml(tour.detail) + '</p>',
     '            <p>' + escapeHtml(tour.description) + '</p>',
     '            <a href="' + escapeHtml(tour.stayUrl) + '">' + escapeHtml(tour.stayLabel) + '</a>',
+    '            <details class="tour-card__view">',
+    '              <summary class="btn tour-card__view-btn">View tour</summary>',
+    '              <dl class="tour-card__facts" id="' + escapeHtml(detailsId) + '">',
+    '                <div class="tour-card__fact">',
+    '                  <dt>Pickup location</dt>',
+    '                  <dd>' + escapeHtml(tour.pickup) + '</dd>',
+    '                </div>',
+    '                <div class="tour-card__fact">',
+    '                  <dt>Price per person</dt>',
+    '                  <dd>' + escapeHtml(tour.pricePerson) + '</dd>',
+    '                </div>',
+    '                <div class="tour-card__fact">',
+    '                  <dt>Duration</dt>',
+    '                  <dd>' + escapeHtml(tour.duration) + '</dd>',
+    '                </div>',
+    '              </dl>',
+    '            </details>',
     '          </li>'
   ].join('\n');
 }

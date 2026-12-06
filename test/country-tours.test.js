@@ -78,13 +78,32 @@ test('every country has a rural tour page with the navbar and an interest form',
       assert.equal(tour.rural, true);
       assert.equal(seen.has(tour.id), false, tour.id + ' is used twice');
       seen.add(tour.id);
+      assert.ok(tour.pickup, tour.id + ' should include a pickup location');
+      assert.ok(tour.pricePerson, tour.id + ' should include a price per person');
+      assert.ok(tour.duration, tour.id + ' should include a duration');
       assert.match(html, new RegExp('<option value="' + tour.id + '"'));
       assert.match(html, new RegExp(tour.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.match(html, /View tour/);
+      assert.match(html, new RegExp(tour.pickup.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.match(html, new RegExp(tour.pricePerson.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.match(html, new RegExp('<dd>' + tour.duration.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</dd>'));
       const stayPath = path.join(root, tour.stayUrl);
       assert.equal(fs.existsSync(stayPath), true, tour.stayUrl + ' should be a real stay page');
       assert.match(html, new RegExp('href="' + tour.stayUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"'));
     });
   });
+});
+
+test('tour cards reveal pickup, price, and duration behind View tour', () => {
+  const html = fs.readFileSync(path.join(root, 'html/tours/denmark.html'), 'utf8');
+  const buttons = html.match(/class="btn tour-card__view-btn">View tour<\/summary>/g) || [];
+  assert.equal(buttons.length, CountryTours.ruralTours(CountryTours.get('denmark')).length);
+  assert.match(html, /<dt>Pickup location<\/dt>/);
+  assert.match(html, /<dt>Price per person<\/dt>/);
+  assert.match(html, /<dt>Duration<\/dt>/);
+  assert.match(html, /Skagen railway station forecourt/);
+  assert.match(html, /0\.02 ETH \/ person/);
+  assert.match(html, /<dd>Half day<\/dd>/);
 });
 
 test('the tours index emphasises rural locations and can register interest', () => {
