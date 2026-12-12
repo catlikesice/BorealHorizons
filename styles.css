@@ -4724,6 +4724,13 @@ footer .wiki-tag,
   box-sizing: border-box;
 }
 
+/* Keep reference copy left-aligned with the article above; copyright stays centered. */
+footer .tagline,
+footer .references,
+footer .wiki-tag {
+  text-align: left;
+}
+
 footer .references {
   display: block;
 }
