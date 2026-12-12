@@ -64,7 +64,7 @@ test('fold_map matches the JavaScript normalizer', () => {
   }
 
   const cities = db.prepare('SELECT name, country, description, search_text, name_key FROM cities').all();
-  assert.equal(cities.length, 123);
+  assert.equal(cities.length, 137);
   for (const city of cities) {
     const joined = [city.name, city.name, city.country, city.description, '', 'city'].join(' ');
     assert.equal(foldText(db, joined), city.search_text, city.name);

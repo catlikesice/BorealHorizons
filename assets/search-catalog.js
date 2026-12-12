@@ -42,6 +42,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Åland Islands",
+      "city": "Åland Islands",
+      "country": "Åland Islands",
+      "url": "html/cities/aland-islands/aland-islands.html",
+      "description": "Browse stays across Åland Islands outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Alnwick",
       "city": "Alnwick",
       "country": "Northeast England",
@@ -114,6 +122,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Denmark",
+      "city": "Denmark",
+      "country": "Denmark",
+      "url": "html/cities/denmark/denmark.html",
+      "description": "Browse stays across Denmark outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Dundee",
       "city": "Dundee",
       "country": "Scotland",
@@ -154,6 +170,30 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Estonia",
+      "city": "Estonia",
+      "country": "Estonia",
+      "url": "html/cities/estonia/estonia.html",
+      "description": "Browse stays across Estonia outside the main city listings."
+    },
+    {
+      "type": "city",
+      "name": "Faroe Islands",
+      "city": "Faroe Islands",
+      "country": "Faroe Islands",
+      "url": "html/cities/faroe-islands/faroe-islands.html",
+      "description": "Browse stays across Faroe Islands outside the main city listings."
+    },
+    {
+      "type": "city",
+      "name": "Finland",
+      "city": "Finland",
+      "country": "Finland",
+      "url": "html/cities/finland/finland.html",
+      "description": "Browse stays across Finland outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Fort William",
       "city": "Fort William",
       "country": "Scotland",
@@ -186,6 +226,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Greenland",
+      "city": "Greenland",
+      "country": "Greenland",
+      "url": "html/cities/greenland/greenland.html",
+      "description": "Browse stays across Greenland outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Hafnarfjörður",
       "city": "Hafnarfjörður",
       "country": "Iceland",
@@ -215,6 +263,14 @@ window.SEARCH_CATALOG = {
       "country": "Norway",
       "url": "html/cities/norway/hemsedal.html",
       "description": "Browse hotels in Hemsedal, Norway."
+    },
+    {
+      "type": "city",
+      "name": "Iceland",
+      "city": "Iceland",
+      "country": "Iceland",
+      "url": "html/cities/iceland/iceland.html",
+      "description": "Browse stays across Iceland outside the main city listings."
     },
     {
       "type": "city",
@@ -322,6 +378,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Latvia",
+      "city": "Latvia",
+      "country": "Latvia",
+      "url": "html/cities/latvia/latvia.html",
+      "description": "Browse stays across Latvia outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Lerwick",
       "city": "Lerwick",
       "country": "Scotland",
@@ -359,6 +423,14 @@ window.SEARCH_CATALOG = {
       "country": "Sweden",
       "url": "html/cities/sweden/linköping.html",
       "description": "Browse hotels in Linköping, Sweden."
+    },
+    {
+      "type": "city",
+      "name": "Lithuania",
+      "city": "Lithuania",
+      "country": "Lithuania",
+      "url": "html/cities/lithuania/lithuania.html",
+      "description": "Browse stays across Lithuania outside the main city listings."
     },
     {
       "type": "city",
@@ -410,11 +482,35 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Northeast England",
+      "city": "Northeast England",
+      "country": "Northeast England",
+      "url": "html/cities/northeast-england/northeast-england.html",
+      "description": "Browse stays across Northeast England outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Northumberland National Park",
       "city": "Northumberland National Park",
       "country": "Northeast England",
       "url": "html/cities/northeast-england/northumberland-national-park.html",
       "description": "Browse hotels in Northumberland National Park, Northeast England."
+    },
+    {
+      "type": "city",
+      "name": "Northwest England",
+      "city": "Northwest England",
+      "country": "Northwest England",
+      "url": "html/cities/northwest-england/northwest-england.html",
+      "description": "Browse stays across Northwest England outside the main city listings."
+    },
+    {
+      "type": "city",
+      "name": "Norway",
+      "city": "Norway",
+      "country": "Norway",
+      "url": "html/cities/norway/norway.html",
+      "description": "Browse stays across Norway outside the main city listings."
     },
     {
       "type": "city",
@@ -546,6 +642,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Scotland",
+      "city": "Scotland",
+      "country": "Scotland",
+      "url": "html/cities/scotland/scotland.html",
+      "description": "Browse stays across Scotland outside the main city listings."
+    },
+    {
+      "type": "city",
       "name": "Šiauliai",
       "city": "Šiauliai",
       "country": "Lithuania",
@@ -599,6 +703,14 @@ window.SEARCH_CATALOG = {
       "country": "Scotland",
       "url": "html/cities/scotland/stornoway.html",
       "description": "Browse hotels in Stornoway, Scotland."
+    },
+    {
+      "type": "city",
+      "name": "Sweden",
+      "city": "Sweden",
+      "country": "Sweden",
+      "url": "html/cities/sweden/sweden.html",
+      "description": "Browse stays across Sweden outside the main city listings."
     },
     {
       "type": "city",
