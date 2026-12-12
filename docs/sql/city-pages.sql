@@ -18382,6 +18382,4559 @@ if (langSelect) {
 
 ');
 
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/aland-islands/aland-islands.html', 'Hotels across Åland Islands', 'Åland Islands', 'Åland Islands', 'Available Hotels across Åland Islands', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Åland Islands</title>
+    <meta name="description" content="Castle farms, fortress shores, and island stays beyond Mariehamn.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Åland Islands">Available Hotels across Åland Islands</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Castle farms, fortress shores, and island stays beyond Mariehamn.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Bomarsund Fortress House">
+                <h3>Bomarsund Fortress House</h3>
+                <div class="hotel-chain">Bomarsund</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Guest house by the Bomarsund fortress ruins, on the Åland shore.</p>
+                <a href="html/cities/aland-islands/bomarsund-fortress-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Kastelholm Castle Inn">
+                <h3>Kastelholm Castle Inn</h3>
+                <div class="hotel-chain">Kastelholm</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Inn beside Kastelholm Castle, on the inland road from Mariehamn.</p>
+                <a href="html/cities/aland-islands/kastelholm-castle-inn.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Castle farms, fortress shores, and island stays beyond Mariehamn.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Castle farms, fortress shores, and island stays beyond Mariehamn.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Castle farms, fortress shores, and island stays beyond Mariehamn.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Castle farms, fortress shores, and island stays beyond Mariehamn.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/denmark/denmark.html', 'Hotels across Denmark', 'Denmark', 'Denmark', 'Available Hotels across Denmark', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Denmark</title>
+    <meta name="description" content="Coast and countryside stays outside the main Danish city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Denmark">Available Hotels across Denmark</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Coast and countryside stays outside the main Danish city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Coast and countryside stays outside the main Danish city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Coast and countryside stays outside the main Danish city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Coast and countryside stays outside the main Danish city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Coast and countryside stays outside the main Danish city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/estonia/estonia.html', 'Hotels across Estonia', 'Estonia', 'Estonia', 'Available Hotels across Estonia', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Estonia</title>
+    <meta name="description" content="Lake, manor, and pine-coast stays beyond the main Estonian towns.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Estonia">Available Hotels across Estonia</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Lake, manor, and pine-coast stays beyond the main Estonian towns.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Lake, manor, and pine-coast stays beyond the main Estonian towns.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Lake, manor, and pine-coast stays beyond the main Estonian towns.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Lake, manor, and pine-coast stays beyond the main Estonian towns.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Lake, manor, and pine-coast stays beyond the main Estonian towns.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'Hotels across Faroe Islands', 'Faroe Islands', 'Faroe Islands', 'Available Hotels across Faroe Islands', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Faroe Islands</title>
+    <meta name="description" content="Village and island stays beyond Tórshavn.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Faroe Islands">Available Hotels across Faroe Islands</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Village and island stays beyond Tórshavn.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Eysturoy Sound Hotel">
+                <h3>Eysturoy Sound Hotel</h3>
+                <div class="hotel-chain">Eysturoy</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Sound-side hotel on Eysturoy, a base for the villages north of the undersea tunnel.</p>
+                <a href="html/cities/faroe-islands/eysturoy-sound-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Gjógv Guesthouse">
+                <h3>Gjógv Guesthouse</h3>
+                <div class="hotel-chain">Gjógv</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Turf-roof guesthouse in Gjógv, above the sea gorge on the north coast of Eysturoy.</p>
+                <a href="html/cities/faroe-islands/gjogv-guesthouse.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Mykines Puffin Lodge">
+                <h3>Mykines Puffin Lodge</h3>
+                <div class="hotel-chain">Mykines</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Cliffside lodge on Mykines, a short walk from the puffin slopes and the lighthouse path.</p>
+                <a href="html/cities/faroe-islands/mykines-puffin-lodge.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Nólsoy Harbour House">
+                <h3>Nólsoy Harbour House</h3>
+                <div class="hotel-chain">Nólsoy</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Harbour house on Nólsoy, the island facing Tórshavn across the sound.</p>
+                <a href="html/cities/faroe-islands/nolsoy-harbour-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Saksun Turf House">
+                <h3>Saksun Turf House</h3>
+                <div class="hotel-chain">Saksun</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Turf-roof house in Saksun, beside the lagoon where the stream meets the Atlantic.</p>
+                <a href="html/cities/faroe-islands/saksun-turf-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Streymoy Valley Inn">
+                <h3>Streymoy Valley Inn</h3>
+                <div class="hotel-chain">Streymoy</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Valley inn on Streymoy, between the mountain road and the villages west of Tórshavn.</p>
+                <a href="html/cities/faroe-islands/streymoy-valley-inn.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Vágar Cliff Hotel">
+                <h3>Vágar Cliff Hotel</h3>
+                <div class="hotel-chain">Vágar</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Cliff hotel on Vágar, near the airport and the ridge above Sørvágsvatn.</p>
+                <a href="html/cities/faroe-islands/vagar-cliff-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Village and island stays beyond Tórshavn.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Village and island stays beyond Tórshavn.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Village and island stays beyond Tórshavn.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Village and island stays beyond Tórshavn.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/finland/finland.html', 'Hotels across Finland', 'Finland', 'Finland', 'Available Hotels across Finland', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Finland</title>
+    <meta name="description" content="Lakeland and old-town stays outside the main Finnish city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Finland">Available Hotels across Finland</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Lakeland and old-town stays outside the main Finnish city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Kuopio Lakefront Hotel">
+                <h3>Kuopio Lakefront Hotel</h3>
+                <div class="hotel-chain">Kuopio</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Lakefront hotel in Kuopio, close to the passenger harbour on Kallavesi.</p>
+                <a href="html/cities/finland/kuopio-lakefront-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Porvoo Old Town Hotel">
+                <h3>Porvoo Old Town Hotel</h3>
+                <div class="hotel-chain">Porvoo</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Old-town hotel in Porvoo, among the red shore warehouses on the Porvoonjoki.</p>
+                <a href="html/cities/finland/porvoo-old-town-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Savonlinna Castle Hotel">
+                <h3>Savonlinna Castle Hotel</h3>
+                <div class="hotel-chain">Savonlinna</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Island hotel in Savonlinna, facing Olavinlinna across the strait.</p>
+                <a href="html/cities/finland/savonlinna-castle-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Lakeland and old-town stays outside the main Finnish city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Lakeland and old-town stays outside the main Finnish city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Lakeland and old-town stays outside the main Finnish city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Lakeland and old-town stays outside the main Finnish city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/greenland/greenland.html', 'Hotels across Greenland', 'Greenland', 'Greenland', 'Available Hotels across Greenland', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Greenland</title>
+    <meta name="description" content="Settlements and fjord stays beyond the main Greenland town listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Greenland">Available Hotels across Greenland</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Settlements and fjord stays beyond the main Greenland town listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Settlements and fjord stays beyond the main Greenland town listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Settlements and fjord stays beyond the main Greenland town listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Settlements and fjord stays beyond the main Greenland town listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Settlements and fjord stays beyond the main Greenland town listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/iceland/iceland.html', 'Hotels across Iceland', 'Iceland', 'Iceland', 'Available Hotels across Iceland', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Iceland</title>
+    <meta name="description" content="Fjord and highland stays outside the main Icelandic city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Iceland">Available Hotels across Iceland</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Fjord and highland stays outside the main Icelandic city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Fjord and highland stays outside the main Icelandic city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Fjord and highland stays outside the main Icelandic city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Fjord and highland stays outside the main Icelandic city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Fjord and highland stays outside the main Icelandic city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/latvia/latvia.html', 'Hotels across Latvia', 'Latvia', 'Latvia', 'Available Hotels across Latvia', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Latvia</title>
+    <meta name="description" content="Regional stays outside the main Latvian city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Latvia">Available Hotels across Latvia</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Regional stays outside the main Latvian city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Regional stays outside the main Latvian city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Regional stays outside the main Latvian city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Regional stays outside the main Latvian city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Regional stays outside the main Latvian city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/lithuania/lithuania.html', 'Hotels across Lithuania', 'Lithuania', 'Lithuania', 'Available Hotels across Lithuania', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Lithuania</title>
+    <meta name="description" content="Lagoon, spa, and lake stays beyond the main Lithuanian cities.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Lithuania">Available Hotels across Lithuania</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Lagoon, spa, and lake stays beyond the main Lithuanian cities.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Druskininkai Spa House">
+                <h3>Druskininkai Spa House</h3>
+                <div class="hotel-chain">Druskininkai</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Spa house in Druskininkai, near the Nemunas riverside promenade and the mineral springs.</p>
+                <a href="html/cities/lithuania/druskininkai-spa-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Hotel Nida Marina">
+                <h3>Hotel Nida Marina</h3>
+                <div class="hotel-chain">Nida</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Lagoon-side hotel in Nida with dune views and a short walk to the fishing harbour.</p>
+                <a href="html/cities/lithuania/hotel-nida-marina.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Palanga Dune Hotel">
+                <h3>Palanga Dune Hotel</h3>
+                <div class="hotel-chain">Palanga</div>
+                <div class="price" data-eth="0.05" data-btc="0.0008" data-usdt="142">0.05 ETH / night</div>
+                <p>Pine-backed hotel in Palanga, between the botanical park and the Baltic beach.</p>
+                <a href="html/cities/lithuania/palanga-dune-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Trakai Lake House">
+                <h3>Trakai Lake House</h3>
+                <div class="hotel-chain">Trakai</div>
+                <div class="price" data-eth="0.05" data-btc="0.0008" data-usdt="142">0.05 ETH / night</div>
+                <p>Lakeside house in Trakai, a short walk from the island castle.</p>
+                <a href="html/cities/lithuania/trakai-lake-house.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Lagoon, spa, and lake stays beyond the main Lithuanian cities.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Lagoon, spa, and lake stays beyond the main Lithuanian cities.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Lagoon, spa, and lake stays beyond the main Lithuanian cities.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Lagoon, spa, and lake stays beyond the main Lithuanian cities.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/northeast-england/northeast-england.html', 'Hotels across Northeast England', 'Northeast England', 'Northeast England', 'Available Hotels across Northeast England', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Northeast England</title>
+    <meta name="description" content="Coast and border stays outside the main Northeast England listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Northeast England">Available Hotels across Northeast England</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Coast and border stays outside the main Northeast England listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Coast and border stays outside the main Northeast England listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Coast and border stays outside the main Northeast England listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Coast and border stays outside the main Northeast England listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Coast and border stays outside the main Northeast England listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/northwest-england/northwest-england.html', 'Hotels across Northwest England', 'Northwest England', 'Northwest England', 'Available Hotels across Northwest England', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Northwest England</title>
+    <meta name="description" content="Lake and fell stays outside the main Northwest England listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Northwest England">Available Hotels across Northwest England</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Lake and fell stays outside the main Northwest England listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <p id="country-stays-empty">Stays outside the main town listings will be added here.</p>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Lake and fell stays outside the main Northwest England listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Lake and fell stays outside the main Northwest England listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Lake and fell stays outside the main Northwest England listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Lake and fell stays outside the main Northwest England listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/norway/norway.html', 'Hotels across Norway', 'Norway', 'Norway', 'Available Hotels across Norway', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Norway</title>
+    <meta name="description" content="Svalbard and regional stays outside the main Norwegian city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Norway">Available Hotels across Norway</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Svalbard and regional stays outside the main Norwegian city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Barentsburg Guesthouse">
+                <h3>Barentsburg Guesthouse</h3>
+                <div class="hotel-chain">Barentsburg</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Compact guesthouse in Barentsburg, above the harbour and the historic mining settlement.</p>
+                <a href="html/cities/norway/barentsburg-guesthouse.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Ny-Ålesund Polar Lodge">
+                <h3>Ny-Ålesund Polar Lodge</h3>
+                <div class="hotel-chain">Ny-Ålesund</div>
+                <div class="price" data-eth="0.12" data-btc="0.002" data-usdt="341">0.12 ETH / night</div>
+                <p>Small lodge in Ny-Ålesund, the research settlement on Kongsfjorden.</p>
+                <a href="html/cities/norway/ny-alesund-polar-lodge.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Pyramiden Harbour House">
+                <h3>Pyramiden Harbour House</h3>
+                <div class="hotel-chain">Pyramiden</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Simple harbour stay in Pyramiden for guided visits to the preserved mining town.</p>
+                <a href="html/cities/norway/pyramiden-harbour-house.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/scotland/scotland.html', 'Hotels across Scotland', 'Scotland', 'Scotland', 'Available Hotels across Scotland', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Scotland</title>
+    <meta name="description" content="Island and ferry-port stays outside the main Scottish city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Scotland">Available Hotels across Scotland</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Island and ferry-port stays outside the main Scottish city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Armadale Pier Hotel">
+                <h3>Armadale Pier Hotel</h3>
+                <div class="hotel-chain">Armadale</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Pier hotel in Armadale, where the Mallaig ferry meets the Sleat peninsula.</p>
+                <a href="html/cities/scotland/armadale-pier-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Bowmore Harbour Hotel">
+                <h3>Bowmore Harbour Hotel</h3>
+                <div class="hotel-chain">Islay</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Harbour hotel in Bowmore, on Loch Indaal on the Isle of Islay.</p>
+                <a href="html/cities/scotland/bowmore-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Broadford Bay Hotel">
+                <h3>Broadford Bay Hotel</h3>
+                <div class="hotel-chain">Broadford</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Bay hotel in Broadford, on the south-east shore of the Isle of Skye.</p>
+                <a href="html/cities/scotland/broadford-bay-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Brodick Ferry Hotel">
+                <h3>Brodick Ferry Hotel</h3>
+                <div class="hotel-chain">Brodick</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Harbour hotel in Brodick, the ferry port on the Isle of Arran.</p>
+                <a href="html/cities/scotland/brodick-ferry-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Craighouse Bay Hotel">
+                <h3>Craighouse Bay Hotel</h3>
+                <div class="hotel-chain">Jura</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Bay hotel in Craighouse, the ferry village on the Isle of Jura.</p>
+                <a href="html/cities/scotland/craighouse-bay-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Dunvegan Castle Hotel">
+                <h3>Dunvegan Castle Hotel</h3>
+                <div class="hotel-chain">Dunvegan</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Lochside hotel in Dunvegan, a short walk from Dunvegan Castle on the Isle of Skye.</p>
+                <a href="html/cities/scotland/dunvegan-castle-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Kirkwall Harbour Hotel">
+                <h3>Kirkwall Harbour Hotel</h3>
+                <div class="hotel-chain">Kirkwall</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Harbour hotel in Kirkwall, beside St Magnus Cathedral and the Orkney ferry pier.</p>
+                <a href="html/cities/scotland/kirkwall-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Lochmaddy Harbour Hotel">
+                <h3>Lochmaddy Harbour Hotel</h3>
+                <div class="hotel-chain">Lochmaddy</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Harbour hotel in Lochmaddy, the ferry port on North Uist.</p>
+                <a href="html/cities/scotland/lochmaddy-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Skye Cuillin Hotel">
+                <h3>Skye Cuillin Hotel</h3>
+                <div class="hotel-chain">Isle of Skye</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Harbour hotel on the Isle of Skye, with views toward the Cuillin ridge and the sea cliffs.</p>
+                <a href="html/cities/scotland/skye-cuillin-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Tarbert Harris Hotel">
+                <h3>Tarbert Harris Hotel</h3>
+                <div class="hotel-chain">Tarbert (Harris)</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Pier hotel in Tarbert (Harris), where the ferry meets the Isle of Harris.</p>
+                <a href="html/cities/scotland/tarbert-harris-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Tobermory Waterfront Hotel">
+                <h3>Tobermory Waterfront Hotel</h3>
+                <div class="hotel-chain">Tobermory</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Waterfront hotel in Tobermory, on the coloured harbour of the Isle of Mull.</p>
+                <a href="html/cities/scotland/tobermory-waterfront-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Uig Bay Hotel">
+                <h3>Uig Bay Hotel</h3>
+                <div class="hotel-chain">Uig</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Bay hotel in Uig, at the Skye ferry pier for the Outer Hebrides.</p>
+                <a href="html/cities/scotland/uig-bay-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Uist Machair House">
+                <h3>Uist Machair House</h3>
+                <div class="hotel-chain">Uist</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Shore house on Uist, between the machair and the Atlantic beaches of the Outer Hebrides.</p>
+                <a href="html/cities/scotland/uist-machair-house.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Island and ferry-port stays outside the main Scottish city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Island and ferry-port stays outside the main Scottish city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Island and ferry-port stays outside the main Scottish city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Island and ferry-port stays outside the main Scottish city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
+INSERT INTO city_pages (page_url, title, city_name, country, heading, header_title, header_description, back_href, placeholder_text, expected_path, currencies, html) VALUES ('html/cities/sweden/sweden.html', 'Hotels across Sweden', 'Sweden', 'Sweden', 'Available Hotels across Sweden', 'Boreal Horizons', 'Book your stay with secure crypto payments, and pay in fiat too.', 'index.html', NULL, NULL, 'ETH,BTC,USDT,LTC,BCH,DOGE,XRP,XMR,XNO,DASH,VET,UNI,SOL,ADA,TRN', '<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels across Sweden</title>
+    <meta name="description" content="Village and wilderness stays outside the main Swedish city listings.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .booking-header {
+            background: #ffeec0;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        .booking-header h1 {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+        }
+        .booking-header p {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .booking-container {
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+        .booking-container h2 {
+            text-align: center;
+            color: #2e4d25;
+            margin-bottom: 0.5rem;
+        }
+        .booking-container .country-stays-intro {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 40rem;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.5;
+        }
+        .currency-selector {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .currency-selector label {
+            font-weight: bold;
+            color: #2e4d25;
+            margin-right: 0.5rem;
+        }
+        .currency-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #2e7d32;
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #2e4d25;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .hotel-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .hotel-card {
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            width: 300px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .hotel-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+        }
+        .hotel-card h3 {
+            color: #2e4d25;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .hotel-chain {
+            font-size: 0.9em;
+            color: #2e4d25;
+            margin-bottom: 0.3rem;
+        }
+        .hotel-card .price {
+            font-weight: bold;
+            color: #2e7d32;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        .hotel-card p {
+            color: #2e4d25;
+            line-height: 1.5;
+            margin: 0.5rem 0;
+        }
+        .hotel-card .book-link {
+            display: block;
+            margin: 1rem auto 0 auto;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.7rem 1.2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .hotel-card .book-link:hover {
+            background: #156d17;
+        }
+        #country-stays-empty {
+            text-align: center;
+            color: #2e4d25;
+            max-width: 36rem;
+            margin: 1rem auto;
+            line-height: 1.5;
+        }
+        .back-link {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .back-link a {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.9rem;
+            background: #b2e3b2;
+            color: #2e4d25;
+            border-top: 1px solid #2e4d25;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body style="background:#e6f0e6;min-height:100vh;">
+    <div class="booking-header">
+        <h1 id="booking-header-title">Boreal Horizons</h1>
+        <p id="booking-header-desc">Book your stay with secure crypto payments, and pay in fiat too.</p>
+    </div>
+    <div class="language-switcher" aria-label="Language selector">
+        <label for="lang-select">Language</label>
+        <div class="language-switcher__select">
+            <select id="lang-select" aria-label="Select language">
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="sv">Svenska</option>
+                <option value="de">Deutsch</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <h2 id="available-hotels" data-city="Sweden">Available Hotels across Sweden</h2>
+        <p class="country-stays-intro" id="country-stays-intro">Village and wilderness stays outside the main Swedish city listings.</p>
+        <div class="currency-selector">
+            <label for="currency" id="currency-label">Select Currency:</label>
+                        <select id="currency" onchange="updatePrices()">
+                <option value="ETH">ETH (Ethereum)</option>
+                <option value="BTC">BTC (Bitcoin)</option>
+                <option value="USDT">USDT (Tether)</option>
+                <option value="LTC">LTC (Litecoin)</option>
+                <option value="BCH">BCH (Bitcoin Cash)</option>
+                <option value="DOGE">DOGE (Dogecoin)</option>
+                <option value="XRP">XRP</option>
+                <option value="XMR">XMR (Monero)</option>
+                <option value="XNO">XNO (Nano)</option>
+                <option value="DASH">DASH</option>
+                <option value="VET">VET (Vechain)</option>
+                <option value="UNI">UNI (Uniswap)</option>
+                <option value="SOL">SOL (Solana)</option>
+                <option value="ADA">ADA (Cardano)</option>
+                <option value="TRN">TRN (Tron)</option>
+            </select>
+        </div>
+        <div class="hotel-list">
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Icehotel Jukkasjärvi">
+                <h3>Icehotel Jukkasjärvi</h3>
+                <div class="hotel-chain">Jukkasjärvi</div>
+                <div class="price" data-eth="0.11" data-btc="0.0018" data-usdt="313">0.11 ETH / night</div>
+                <p>Ice rooms and a warm hotel in Jukkasjärvi, on the Torne River north of Kiruna.</p>
+                <a href="html/cities/sweden/icehotel-jukkasjarvi.html" class="book-link">View &amp; Book</a>
+            </div>
+        </div>
+    </div>
+    <div class="back-link">
+        <p><a href="index.html"><span id="back-link-text">Back to Booking</span></a></p>
+    </div>
+      <footer>
+          <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
+      </footer>
+      <script src="assets/payment-currencies.js"></script>
+      <script src="assets/stay-pricing.js"></script>
+      <script src="assets/price-range-sidebar.js"></script>
+      <script src="site-preferences.js"></script>
+<script>
+// Translation data for supported languages
+const translations = {
+      en: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
+        "available-hotels": "Available Hotels across {city}",
+        "country-stays-intro": "Village and wilderness stays outside the main Swedish city listings.",
+        "country-stays-empty": "Stays outside the main town listings will be added here.",
+        "currency-label": "Select Currency:",
+        "back-link-text": "Back to Booking",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry."
+      },
+      ru: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
+        "available-hotels": "Доступные отели по стране: {city}",
+        "country-stays-intro": "Village and wilderness stays outside the main Swedish city listings.",
+        "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
+        "currency-label": "Выберите валюту:",
+        "back-link-text": "Назад к бронированию",
+        "footer-text": "&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии."
+      },
+      sv: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
+        "available-hotels": "Tillgängliga hotell i hela {city}",
+        "country-stays-intro": "Village and wilderness stays outside the main Swedish city listings.",
+        "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
+        "currency-label": "Välj valuta:",
+        "back-link-text": "Tillbaka till bokningen",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen."
+      },
+      de: {
+        "booking-header-title": "Boreal Horizons",
+        "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
+        "available-hotels": "Verfügbare Hotels in ganz {city}",
+        "country-stays-intro": "Village and wilderness stays outside the main Swedish city listings.",
+        "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
+        "currency-label": "Währung auswählen:",
+        "back-link-text": "Zurück zur Buchung",
+        "footer-text": "&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie."
+      },
+    };
+
+function applyTranslations(lang) {
+  const mapping = translations[lang] || translations[''en''];
+  Object.keys(mapping).forEach(function(key) {
+    const el = document.getElementById(key);
+    if (!el) {
+      return;
+    }
+    if (key === ''footer-text'') {
+      el.innerHTML = mapping[key];
+    } else if (key === ''available-hotels'' && el.hasAttribute(''data-city'')) {
+      const cityName = el.getAttribute(''data-city'') || '''';
+      el.textContent = mapping[key].replace(''{city}'', cityName);
+    } else {
+      el.textContent = mapping[key];
+    }
+  });
+}
+
+const languageEventName = (window.LanguagePreferences && window.LanguagePreferences.CHANGE_EVENT) || ''preferredLanguageChange'';
+document.addEventListener(languageEventName, function(event) {
+  applyTranslations((event.detail && event.detail.lang) || ''en'');
+});
+
+const langSelect = document.getElementById(''lang-select'');
+const availableLanguages = langSelect ? Array.prototype.map.call(langSelect.options, function(option) { return option.value; }) : [];
+const preferredLanguage = (window.LanguagePreferences && typeof window.LanguagePreferences.getPreferredLanguage === ''function'')
+  ? window.LanguagePreferences.getPreferredLanguage()
+  : null;
+const initialLang = (preferredLanguage && availableLanguages.indexOf(preferredLanguage) !== -1)
+  ? preferredLanguage
+  : (langSelect ? (langSelect.value || availableLanguages[0] || ''en'') : ''en'');
+
+if (langSelect && initialLang && langSelect.value !== initialLang) {
+  langSelect.value = initialLang;
+}
+
+applyTranslations(initialLang);
+
+if (langSelect) {
+  if (window.LanguagePreferences && typeof window.LanguagePreferences.init === ''function'') {
+    window.LanguagePreferences.init(langSelect);
+  } else {
+    document.documentElement.setAttribute(''lang'', initialLang);
+    langSelect.addEventListener(''change'', function() {
+      const lang = this.value;
+      applyTranslations(lang);
+      document.documentElement.setAttribute(''lang'', lang);
+      const expires = new Date();
+      expires.setTime(expires.getTime() + 365 * 24 * 60 * 60 * 1000);
+      document.cookie = ''preferredLanguage='' + encodeURIComponent(lang) + '';expires='' + expires.toUTCString() + '';path=/;SameSite=Lax'';
+    });
+  }
+}
+</script>
+</body>
+</html>
+');
+
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/denmark/aarhus.html', 1, 'Hotel Royal Aarhus', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Hotel Royal Aarhus', NULL, '0.08 ETH / night', 0.08, 0.0013, 228, 'Luxury hotel in the heart of Aarhus, featuring elegant rooms, gourmet restaurant, and spa services.', 'html/cities/denmark/hotel-royal-aarhus.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/denmark/aarhus.html', 2, 'Scandic Aarhus City', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Scandic Aarhus City', NULL, '0.05 ETH / night', 0.05, 0.0008, 142, 'Modern amenities and eco-friendly design, located in the vibrant city center with easy access to attractions.', 'html/cities/denmark/scandic-aarhus-city.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/denmark/aarhus.html', 3, 'Comwell Aarhus', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Comwell Aarhus', NULL, '0.06 ETH / night', 0.06, 0.001, 171, 'Contemporary comfort with panoramic city views, perfect for business or leisure travelers.', 'html/cities/denmark/comwell-aarhus.html', 'View & Book');
@@ -18553,6 +23106,40 @@ INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, ch
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/sweden/uppsala.html', 3, 'Grand Hotel Hörnan', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Grand Hotel Hörnan', NULL, '0.05 ETH / night', 0.05, 0.0008, 142, 'Boutique hotel in a historic corner building overlooking the river and old town.', 'html/cities/sweden/grand-hotel-hornan.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/vilnius.html', 1, 'PACAI Hotel', 'https://images.unsplash.com/photo-1501117716987-c8e6b8a6b2d2?q=80&w=1200&auto=format&fit=crop&crop=entropy', 'PACAI Hotel', NULL, '0.09 ETH / night', 0.09, 0.0015, 250, 'Luxury boutique hotel in Vilnius Old Town with elegant rooms and a quiet courtyard — perfect for exploring the historic centre.', 'html/cities/lithuania/pacai-hotel.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/vilnius.html', 2, 'Radisson Blu Lietuva', 'https://images.unsplash.com/photo-1472552949507-78c2d0f1311d?q=80&w=1200&auto=format&fit=crop&crop=entropy', 'Radisson Blu Lietuva', NULL, '0.07 ETH / night', 0.07, 0.0012, 200, 'Modern riverside hotel offering panoramic city views, an indoor pool and business facilities for business and leisure travellers.', 'html/cities/lithuania/radisson-blu-lietuva.html', 'View & Book');
+
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/aland-islands/aland-islands.html', 1, 'Bomarsund Fortress House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Bomarsund Fortress House', 'Bomarsund', '0.06 ETH / night', 0.06, 0.001, 171, 'Guest house by the Bomarsund fortress ruins, on the Åland shore.', 'html/cities/aland-islands/bomarsund-fortress-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/aland-islands/aland-islands.html', 2, 'Kastelholm Castle Inn', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Kastelholm Castle Inn', 'Kastelholm', '0.08 ETH / night', 0.08, 0.0013, 228, 'Inn beside Kastelholm Castle, on the inland road from Mariehamn.', 'html/cities/aland-islands/kastelholm-castle-inn.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 1, 'Eysturoy Sound Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Eysturoy Sound Hotel', 'Eysturoy', '0.07 ETH / night', 0.07, 0.0012, 199, 'Sound-side hotel on Eysturoy, a base for the villages north of the undersea tunnel.', 'html/cities/faroe-islands/eysturoy-sound-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 2, 'Gjógv Guesthouse', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Gjógv Guesthouse', 'Gjógv', '0.08 ETH / night', 0.08, 0.0013, 228, 'Turf-roof guesthouse in Gjógv, above the sea gorge on the north coast of Eysturoy.', 'html/cities/faroe-islands/gjogv-guesthouse.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 3, 'Mykines Puffin Lodge', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Mykines Puffin Lodge', 'Mykines', '0.09 ETH / night', 0.09, 0.0015, 256, 'Cliffside lodge on Mykines, a short walk from the puffin slopes and the lighthouse path.', 'html/cities/faroe-islands/mykines-puffin-lodge.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 4, 'Nólsoy Harbour House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Nólsoy Harbour House', 'Nólsoy', '0.06 ETH / night', 0.06, 0.001, 171, 'Harbour house on Nólsoy, the island facing Tórshavn across the sound.', 'html/cities/faroe-islands/nolsoy-harbour-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 5, 'Saksun Turf House', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Saksun Turf House', 'Saksun', '0.07 ETH / night', 0.07, 0.0012, 199, 'Turf-roof house in Saksun, beside the lagoon where the stream meets the Atlantic.', 'html/cities/faroe-islands/saksun-turf-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 6, 'Streymoy Valley Inn', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Streymoy Valley Inn', 'Streymoy', '0.07 ETH / night', 0.07, 0.0012, 199, 'Valley inn on Streymoy, between the mountain road and the villages west of Tórshavn.', 'html/cities/faroe-islands/streymoy-valley-inn.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/faroe-islands/faroe-islands.html', 7, 'Vágar Cliff Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Vágar Cliff Hotel', 'Vágar', '0.08 ETH / night', 0.08, 0.0013, 228, 'Cliff hotel on Vágar, near the airport and the ridge above Sørvágsvatn.', 'html/cities/faroe-islands/vagar-cliff-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/finland/finland.html', 1, 'Kuopio Lakefront Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Kuopio Lakefront Hotel', 'Kuopio', '0.06 ETH / night', 0.06, 0.001, 171, 'Lakefront hotel in Kuopio, close to the passenger harbour on Kallavesi.', 'html/cities/finland/kuopio-lakefront-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/finland/finland.html', 2, 'Porvoo Old Town Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Porvoo Old Town Hotel', 'Porvoo', '0.07 ETH / night', 0.07, 0.0012, 199, 'Old-town hotel in Porvoo, among the red shore warehouses on the Porvoonjoki.', 'html/cities/finland/porvoo-old-town-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/finland/finland.html', 3, 'Savonlinna Castle Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Savonlinna Castle Hotel', 'Savonlinna', '0.08 ETH / night', 0.08, 0.0013, 228, 'Island hotel in Savonlinna, facing Olavinlinna across the strait.', 'html/cities/finland/savonlinna-castle-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 1, 'Druskininkai Spa House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Druskininkai Spa House', 'Druskininkai', '0.06 ETH / night', 0.06, 0.001, 171, 'Spa house in Druskininkai, near the Nemunas riverside promenade and the mineral springs.', 'html/cities/lithuania/druskininkai-spa-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 2, 'Hotel Nida Marina', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Hotel Nida Marina', 'Nida', '0.07 ETH / night', 0.07, 0.0012, 199, 'Lagoon-side hotel in Nida with dune views and a short walk to the fishing harbour.', 'html/cities/lithuania/hotel-nida-marina.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 3, 'Palanga Dune Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Palanga Dune Hotel', 'Palanga', '0.05 ETH / night', 0.05, 0.0008, 142, 'Pine-backed hotel in Palanga, between the botanical park and the Baltic beach.', 'html/cities/lithuania/palanga-dune-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 4, 'Trakai Lake House', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Trakai Lake House', 'Trakai', '0.05 ETH / night', 0.05, 0.0008, 142, 'Lakeside house in Trakai, a short walk from the island castle.', 'html/cities/lithuania/trakai-lake-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 1, 'Barentsburg Guesthouse', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Barentsburg Guesthouse', 'Barentsburg', '0.09 ETH / night', 0.09, 0.0015, 256, 'Compact guesthouse in Barentsburg, above the harbour and the historic mining settlement.', 'html/cities/norway/barentsburg-guesthouse.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 2, 'Ny-Ålesund Polar Lodge', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Ny-Ålesund Polar Lodge', 'Ny-Ålesund', '0.12 ETH / night', 0.12, 0.002, 341, 'Small lodge in Ny-Ålesund, the research settlement on Kongsfjorden.', 'html/cities/norway/ny-alesund-polar-lodge.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 3, 'Pyramiden Harbour House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Pyramiden Harbour House', 'Pyramiden', '0.08 ETH / night', 0.08, 0.0013, 228, 'Simple harbour stay in Pyramiden for guided visits to the preserved mining town.', 'html/cities/norway/pyramiden-harbour-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 1, 'Armadale Pier Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Armadale Pier Hotel', 'Armadale', '0.06 ETH / night', 0.06, 0.001, 171, 'Pier hotel in Armadale, where the Mallaig ferry meets the Sleat peninsula.', 'html/cities/scotland/armadale-pier-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 2, 'Bowmore Harbour Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Bowmore Harbour Hotel', 'Islay', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Bowmore, on Loch Indaal on the Isle of Islay.', 'html/cities/scotland/bowmore-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 3, 'Broadford Bay Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Broadford Bay Hotel', 'Broadford', '0.07 ETH / night', 0.07, 0.0012, 199, 'Bay hotel in Broadford, on the south-east shore of the Isle of Skye.', 'html/cities/scotland/broadford-bay-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 4, 'Brodick Ferry Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Brodick Ferry Hotel', 'Brodick', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Brodick, the ferry port on the Isle of Arran.', 'html/cities/scotland/brodick-ferry-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 5, 'Craighouse Bay Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Craighouse Bay Hotel', 'Jura', '0.06 ETH / night', 0.06, 0.001, 171, 'Bay hotel in Craighouse, the ferry village on the Isle of Jura.', 'html/cities/scotland/craighouse-bay-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 6, 'Dunvegan Castle Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Dunvegan Castle Hotel', 'Dunvegan', '0.09 ETH / night', 0.09, 0.0015, 256, 'Lochside hotel in Dunvegan, a short walk from Dunvegan Castle on the Isle of Skye.', 'html/cities/scotland/dunvegan-castle-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 7, 'Kirkwall Harbour Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Kirkwall Harbour Hotel', 'Kirkwall', '0.08 ETH / night', 0.08, 0.0013, 228, 'Harbour hotel in Kirkwall, beside St Magnus Cathedral and the Orkney ferry pier.', 'html/cities/scotland/kirkwall-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 8, 'Lochmaddy Harbour Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Lochmaddy Harbour Hotel', 'Lochmaddy', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Lochmaddy, the ferry port on North Uist.', 'html/cities/scotland/lochmaddy-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 9, 'Skye Cuillin Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Skye Cuillin Hotel', 'Isle of Skye', '0.09 ETH / night', 0.09, 0.0015, 256, 'Harbour hotel on the Isle of Skye, with views toward the Cuillin ridge and the sea cliffs.', 'html/cities/scotland/skye-cuillin-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 10, 'Tarbert Harris Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Tarbert Harris Hotel', 'Tarbert (Harris)', '0.07 ETH / night', 0.07, 0.0012, 199, 'Pier hotel in Tarbert (Harris), where the ferry meets the Isle of Harris.', 'html/cities/scotland/tarbert-harris-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 11, 'Tobermory Waterfront Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Tobermory Waterfront Hotel', 'Tobermory', '0.07 ETH / night', 0.07, 0.0012, 199, 'Waterfront hotel in Tobermory, on the coloured harbour of the Isle of Mull.', 'html/cities/scotland/tobermory-waterfront-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 12, 'Uig Bay Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Uig Bay Hotel', 'Uig', '0.06 ETH / night', 0.06, 0.001, 171, 'Bay hotel in Uig, at the Skye ferry pier for the Outer Hebrides.', 'html/cities/scotland/uig-bay-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 13, 'Uist Machair House', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Uist Machair House', 'Uist', '0.06 ETH / night', 0.06, 0.001, 171, 'Shore house on Uist, between the machair and the Atlantic beaches of the Outer Hebrides.', 'html/cities/scotland/uist-machair-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/sweden/sweden.html', 1, 'Icehotel Jukkasjärvi', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Icehotel Jukkasjärvi', 'Jukkasjärvi', '0.11 ETH / night', 0.11, 0.0018, 313, 'Ice rooms and a warm hotel in Jukkasjärvi, on the Torne River north of Kiruna.', 'html/cities/sweden/icehotel-jukkasjarvi.html', 'View & Book');
 
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/aalborg.html', 'en', 'page-title', 'Aalborg — Denmark');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/aalborg.html', 'en', 'placeholder-text', 'This is a placeholder page for Aalborg in Denmark. The hotel listing for this city will be added here soon.');
@@ -30222,3 +34809,451 @@ INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/windermere.html', 'de', 'currency-label', 'Währung auswählen:');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/windermere.html', 'de', 'back-link-text', 'Zurück zur Buchung');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/windermere.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'country-stays-intro', 'Castle farms, fortress shores, and island stays beyond Mariehamn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'country-stays-intro', 'Castle farms, fortress shores, and island stays beyond Mariehamn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'country-stays-intro', 'Castle farms, fortress shores, and island stays beyond Mariehamn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'country-stays-intro', 'Castle farms, fortress shores, and island stays beyond Mariehamn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/aland-islands/aland-islands.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'country-stays-intro', 'Coast and countryside stays outside the main Danish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'country-stays-intro', 'Coast and countryside stays outside the main Danish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'country-stays-intro', 'Coast and countryside stays outside the main Danish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'country-stays-intro', 'Coast and countryside stays outside the main Danish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/denmark/denmark.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'country-stays-intro', 'Lake, manor, and pine-coast stays beyond the main Estonian towns.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'country-stays-intro', 'Lake, manor, and pine-coast stays beyond the main Estonian towns.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'country-stays-intro', 'Lake, manor, and pine-coast stays beyond the main Estonian towns.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'country-stays-intro', 'Lake, manor, and pine-coast stays beyond the main Estonian towns.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/estonia/estonia.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'country-stays-intro', 'Village and island stays beyond Tórshavn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'country-stays-intro', 'Village and island stays beyond Tórshavn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'country-stays-intro', 'Village and island stays beyond Tórshavn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'country-stays-intro', 'Village and island stays beyond Tórshavn.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/faroe-islands/faroe-islands.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'country-stays-intro', 'Lakeland and old-town stays outside the main Finnish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'country-stays-intro', 'Lakeland and old-town stays outside the main Finnish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'country-stays-intro', 'Lakeland and old-town stays outside the main Finnish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'country-stays-intro', 'Lakeland and old-town stays outside the main Finnish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/finland/finland.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'country-stays-intro', 'Settlements and fjord stays beyond the main Greenland town listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'country-stays-intro', 'Settlements and fjord stays beyond the main Greenland town listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'country-stays-intro', 'Settlements and fjord stays beyond the main Greenland town listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'country-stays-intro', 'Settlements and fjord stays beyond the main Greenland town listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/greenland/greenland.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'country-stays-intro', 'Fjord and highland stays outside the main Icelandic city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'country-stays-intro', 'Fjord and highland stays outside the main Icelandic city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'country-stays-intro', 'Fjord and highland stays outside the main Icelandic city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'country-stays-intro', 'Fjord and highland stays outside the main Icelandic city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/iceland/iceland.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'country-stays-intro', 'Regional stays outside the main Latvian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'country-stays-intro', 'Regional stays outside the main Latvian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'country-stays-intro', 'Regional stays outside the main Latvian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'country-stays-intro', 'Regional stays outside the main Latvian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/latvia/latvia.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'country-stays-intro', 'Lagoon, spa, and lake stays beyond the main Lithuanian cities.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'country-stays-intro', 'Lagoon, spa, and lake stays beyond the main Lithuanian cities.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'country-stays-intro', 'Lagoon, spa, and lake stays beyond the main Lithuanian cities.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'country-stays-intro', 'Lagoon, spa, and lake stays beyond the main Lithuanian cities.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/lithuania/lithuania.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'country-stays-intro', 'Coast and border stays outside the main Northeast England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'country-stays-intro', 'Coast and border stays outside the main Northeast England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'country-stays-intro', 'Coast and border stays outside the main Northeast England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'country-stays-intro', 'Coast and border stays outside the main Northeast England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northeast-england/northeast-england.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'country-stays-intro', 'Lake and fell stays outside the main Northwest England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'country-stays-intro', 'Lake and fell stays outside the main Northwest England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'country-stays-intro', 'Lake and fell stays outside the main Northwest England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'country-stays-intro', 'Lake and fell stays outside the main Northwest England listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/northwest-england/northwest-england.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'country-stays-intro', 'Island and ferry-port stays outside the main Scottish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'country-stays-intro', 'Island and ferry-port stays outside the main Scottish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'country-stays-intro', 'Island and ferry-port stays outside the main Scottish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'country-stays-intro', 'Island and ferry-port stays outside the main Scottish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/scotland/scotland.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'available-hotels', 'Available Hotels across {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'country-stays-intro', 'Village and wilderness stays outside the main Swedish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'currency-label', 'Select Currency:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'back-link-text', 'Back to Booking');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'en', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'country-stays-intro', 'Village and wilderness stays outside the main Swedish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'currency-label', 'Выберите валюту:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'back-link-text', 'Назад к бронированию');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'ru', 'footer-text', '&copy; 2026 Boreal Horizons. Блокчейн-решения для гостиничной индустрии.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'country-stays-intro', 'Village and wilderness stays outside the main Swedish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'currency-label', 'Välj valuta:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'sv', 'footer-text', '&copy; 2026 Boreal Horizons. Blockkedjelösningar för hotellbranschen.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'booking-header-title', 'Boreal Horizons');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'country-stays-intro', 'Village and wilderness stays outside the main Swedish city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'currency-label', 'Währung auswählen:');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'back-link-text', 'Zurück zur Buchung');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/sweden/sweden.html', 'de', 'footer-text', '&copy; 2026 Boreal Horizons. Blockchain-Lösungen für die Hotellerie.');
