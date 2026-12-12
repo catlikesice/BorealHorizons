@@ -132,61 +132,39 @@
       <h2 data-i18n="section_title">Why hotel chains need tailored payment integrations.</h2>
 
       <p data-i18n="point1">
-        Hotel groups rarely run a single, uniform technology stack. Properties often mix different property‑management systems, central reservation systems, and channel managers as brands are acquired or renovated. Industry specifications such as Hospitality Technology Next Generation (HTNG) and OpenTravel exist so booking, guest, and payment data can move between those systems without replacing the tools staff already use.<sup><a href="#ref-htng">1</a></sup>
-      </p>
-
-      <p data-i18n="point2">
-        Two onboarding paths cover the full range of property sizes. Larger chains typically connect through APIs so reservations, folios, and settlements flow into existing finance and operations software. Independent hotels and smaller members of a group can start from a dashboard instead—creating a payment profile, mapping rooms, and going live without a custom development project. That combination is how a processor can serve a flagship city hotel and a boutique property in the same brand family.<sup><a href="#ref-ohip">2</a></sup>
-      </p>
-
-      <p data-i18n="point3">
-        Availability, rates, and payments have to stay consistent across every property a guest might book. Channel managers and central reservation platforms push inventory to many distribution points at once; a payment integration that only works on one website or one property leaves gaps in the guest journey. Connecting at the chain or brand layer keeps deposits, refunds, and digital‑currency settlements aligned with the same rate and inventory rules used for card payments.<sup><a href="#ref-opentravel">3</a></sup>
-      </p>
-
-      <p data-i18n="point4">
-        Payment data is highly sensitive. Card networks and regulators expect tokenization, least‑privilege access, and documented controls so credentials are not stored at every front desk. A chain‑level integration can keep PCI DSS scope smaller by routing sensitive data through a dedicated processor, while still posting a clean settlement record back to each property’s folio and night audit.<sup><a href="#ref-pci">4</a></sup>
-      </p>
-
-      <p data-i18n="point5">
-        Multi‑property operations also need shared reporting, brand standards, and local flexibility. Groups operating across Northern Europe handle several currencies, languages, and tax treatments. Digital transformation research in tourism highlights that hotels capture the most value when new payment rails plug into existing property systems rather than sitting beside them as a disconnected checkout. Tailored APIs and dashboards make that possible without forcing every hotel onto one vendor overnight.<sup><a href="#ref-unwto">5</a></sup>
+        Hotel groups rarely run a single, uniform technology stack. Properties often mix different property‑management systems, central reservation systems, and channel managers as brands are acquired or renovated, and industry specifications such as Hospitality Technology Next Generation (HTNG) and OpenTravel exist so booking, guest, and payment data can move between those systems without replacing the tools staff already use. Two onboarding paths cover the full range of property sizes: larger chains typically connect through APIs so reservations, folios, and settlements flow into existing finance and operations software, while independent hotels and smaller members of a group can start from a dashboard instead—creating a payment profile, mapping rooms, and going live without a custom development project. That combination is how a processor can serve a flagship city hotel and a boutique property in the same brand family. Availability, rates, and payments have to stay consistent across every property a guest might book, because channel managers and central reservation platforms push inventory to many distribution points at once; a payment integration that only works on one website or one property leaves gaps in the guest journey, whereas connecting at the chain or brand layer keeps deposits, refunds, and digital‑currency settlements aligned with the same rate and inventory rules used for card payments. Payment data is highly sensitive, so card networks and regulators expect tokenization, least‑privilege access, and documented controls that keep credentials off every front desk; a chain‑level integration can keep PCI DSS scope smaller by routing sensitive data through a dedicated processor while still posting a clean settlement record back to each property’s folio and night audit. Multi‑property operations also need shared reporting, brand standards, and local flexibility—especially for groups across Northern Europe that handle several currencies, languages, and tax treatments—and digital transformation research in tourism highlights that hotels capture the most value when new payment rails plug into existing property systems rather than sitting beside them as a disconnected checkout.
       </p>
     </section>
 
     <section>
       <h2 data-i18n="context_title">Important context</h2>
       <p data-i18n="context">
-        That is why hospitality groups ask for custom integrations instead of a one‑size‑fits‑all checkout. The right path depends on which property‑management system a hotel already uses, whether finance is centralized at the brand or handled at each property, and how guests currently pay. API onboarding is usually the faster long‑term fit for chains with an IT team and a shared CRS. Dashboard onboarding is the practical starting point for smaller properties and for pilots inside a larger group. Either way, the goal is the same: match the chain’s operations so payments—including crypto settlements—post cleanly beside the rest of the guest stay.<sup><a href="#ref-htng">1</a></sup>
+        That is why hospitality groups ask for custom integrations instead of a one‑size‑fits‑all checkout. The right path depends on which property‑management system a hotel already uses, whether finance is centralized at the brand or handled at each property, and how guests currently pay. API onboarding is usually the faster long‑term fit for chains with an IT team and a shared CRS. Dashboard onboarding is the practical starting point for smaller properties and for pilots inside a larger group. Either way, the goal is the same: match the chain’s operations so payments—including crypto settlements—post cleanly beside the rest of the guest stay.
       </p>
     </section>
   </main>
 
     <footer>
-      <p class="tagline" data-i18n="tagline">
-        <h3>References</h3>
-      </p>
+      <h3 class="tagline">References</h3>
 
       <small class="references" aria-label="References">
-        <p id="ref-htng">
-          Hospitality Technology Next Generation (HTNG) publishes specifications and working groups for connecting PMS, CRS, payment, and guest systems across hotel brands at
-          <a href="https://www.htng.org/" target="_blank" rel="noopener noreferrer">https://www.htng.org/</a>.
-        </p>
-        <p id="ref-ohip">
-          Oracle Hospitality Integration Platform (OHIP) and Cloudbeds API documentation describe REST APIs used to connect property‑management, central reservation, and payment workflows for hotel groups and independent properties at
-          <a href="https://docs.oracle.com/en/industries/hospitality/" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/en/industries/hospitality/</a>
+        <p>
+          Background for these integrations comes from
+          <a href="https://www.htng.org/" target="_blank" rel="noopener noreferrer">Hospitality Technology Next Generation (HTNG)</a>
+          specifications for connecting PMS, CRS, payment, and guest systems;
+          from
+          <a href="https://docs.oracle.com/en/industries/hospitality/" target="_blank" rel="noopener noreferrer">Oracle Hospitality Integration Platform</a>
           and
-          <a href="https://developers.cloudbeds.com/" target="_blank" rel="noopener noreferrer">https://developers.cloudbeds.com/</a>.
-        </p>
-        <p id="ref-opentravel">
-          The OpenTravel Alliance maintains XML messaging specifications widely used to exchange availability, rates, reservations, and related hospitality data between vendors at
-          <a href="https://opentravel.org/" target="_blank" rel="noopener noreferrer">https://opentravel.org/</a>.
-        </p>
-        <p id="ref-pci">
-          The PCI Security Standards Council sets Payment Card Industry Data Security Standard (PCI DSS) requirements for protecting cardholder data in payment integrations at
-          <a href="https://www.pcisecuritystandards.org/standards/pci-dss/" target="_blank" rel="noopener noreferrer">https://www.pcisecuritystandards.org/standards/pci-dss/</a>.
-        </p>
-        <p id="ref-unwto">
-          UN Tourism (UNWTO) covers digital transformation in tourism and how hotels and destinations adopt connected booking and payment technology at
-          <a href="https://www.unwto.org/digital-transformation" target="_blank" rel="noopener noreferrer">https://www.unwto.org/digital-transformation</a>.
+          <a href="https://developers.cloudbeds.com/" target="_blank" rel="noopener noreferrer">Cloudbeds API</a>
+          documentation for property‑management and payment workflows;
+          from
+          <a href="https://opentravel.org/" target="_blank" rel="noopener noreferrer">OpenTravel Alliance</a>
+          messaging used to exchange availability, rates, and reservations;
+          from
+          <a href="https://www.pcisecuritystandards.org/standards/pci-dss/" target="_blank" rel="noopener noreferrer">PCI DSS</a>
+          requirements for protecting cardholder data; and from
+          <a href="https://www.unwto.org/digital-transformation" target="_blank" rel="noopener noreferrer">UN Tourism guidance on digital transformation</a>
+          in hospitality and destinations.
         </p>
       </small>
 
