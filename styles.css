@@ -4728,6 +4728,16 @@ footer .references {
   display: block;
 }
 
+footer .references p,
+#references p {
+  margin: 0 0 0.85em;
+}
+
+footer .references p:last-child,
+#references p:last-child {
+  margin-bottom: 0;
+}
+
 .booking-container,
 .booking-layout,
 .booking-content,
