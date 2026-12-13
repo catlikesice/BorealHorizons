@@ -6,13 +6,13 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Boreal Horizons – Blockchain Payments for Hospitality</title>
+    <title>Boreal Horizons – Booking Platform for Northern Europe</title>
     <!-- Bump ?v= when CSS/JS changes so browsers do not keep a stale bundle. -->
     <link rel="stylesheet" href="styles.css?v=20261205d">
     <style>
       /* Homepage only. The green navbar stays as it is.
-         The lime hero fill is removed; the title, description, and
-         Partner button sit on the Abisko photo under the navbar. */
+         The lime hero fill is removed; the title and description
+         sit on the Abisko photo under the navbar. */
       .home-header-banner {
         position: relative;
         margin: 0;
@@ -50,8 +50,28 @@
         text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 8px 22px rgba(0, 0, 0, 0.45);
       }
 
-      .home-header-banner > .hero .btn {
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      .home-header-banner > .hero p {
+        margin-bottom: 0;
+      }
+
+      .crypto-cta {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 2.5rem clamp(1rem, 2.5vw, 1.5rem) 3rem;
+        text-align: center;
+        box-sizing: border-box;
+      }
+
+      .crypto-cta h2 {
+        margin: 0 0 0.9rem;
+        font-size: 1.75rem;
+        color: var(--accent);
+      }
+
+      .crypto-cta p {
+        max-width: 42rem;
+        margin: 0 auto 1.25rem;
+        color: #214a27;
       }
     </style>
 </head>
@@ -135,9 +155,8 @@
     <div class="home-header-banner">
         <img src="images/Aurora_Abisko.jpg" alt="" width="1920" height="548">
         <section class="hero">
-            <h2 id="hero-title">Accept Crypto Payments Seamlessly</h2>
-            <p id="hero-desc">Our platform enables hotels and hospitality groups to receive payments in digital currencies—with zero hassle, full transparency, and eco-friendly operations.</p>
-            <a href="business-register.html" class="btn" id="hero-btn">Partner With Us</a>
+            <h2 id="hero-title">A Booking Platform for Northern Europe</h2>
+            <p id="hero-desc">Boreal Horizons is a booking platform for stays across the North—pay with crypto when you like, follow our environmental mission, and explore culture on our blog.</p>
         </section>
     </div>
 
@@ -820,6 +839,12 @@
 
 </section>
 
+    <section class="crypto-cta" aria-labelledby="crypto-cta-title">
+      <h2 id="crypto-cta-title">Accept Crypto Payments Seamlessly</h2>
+      <p id="crypto-cta-desc">Our platform enables hotels and hospitality groups to receive payments in digital currencies—with zero hassle, full transparency, and eco-friendly operations.</p>
+      <a href="business-register.html" class="btn" id="crypto-cta-btn">Partner With Us</a>
+    </section>
+
     <footer>
           <p id="footer-text">&copy; 2026 Boreal Horizons. Blockchain solutions for the hospitality industry.</p>
       </footer>
@@ -948,9 +973,11 @@
 
         const translations = {
           en: {
-        "hero-title": "Accept Crypto Payments Seamlessly",
-        "hero-desc": "Our platform enables hotels and hospitality groups to receive payments in digital currencies—with zero hassle, full transparency, and eco-friendly operations.",
-        "hero-btn": "Partner With Us",
+        "hero-title": "A Booking Platform for Northern Europe",
+        "hero-desc": "Boreal Horizons is a booking platform for stays across the North—pay with crypto when you like, follow our environmental mission, and explore culture on our blog.",
+        "crypto-cta-title": "Accept Crypto Payments Seamlessly",
+        "crypto-cta-desc": "Our platform enables hotels and hospitality groups to receive payments in digital currencies—with zero hassle, full transparency, and eco-friendly operations.",
+        "crypto-cta-btn": "Partner With Us",
         "hero-search-destination-label": "Where are you going?",
         "hero-search-country-any": "Select Country",
         "hero-search-checkin-label": "Check-in",
@@ -1099,9 +1126,11 @@
           "boreal-why-festivals": "<strong>Festivals &amp; Events:</strong> Experience vibrant folk festivals, open-air concerts, and magical Christmas markets."
         },
         ru: {
-        "hero-title": "Принимайте криптовалюту легко",
-        "hero-desc": "Наша платформа позволяет отелям и гостиничным группам получать оплату в цифровых валютах — без лишних хлопот, с полной прозрачностью и экологичными операциями.",
-        "hero-btn": "Стать партнером",
+        "hero-title": "Платформа бронирования для Северной Европы",
+        "hero-desc": "Boreal Horizons — платформа бронирования проживания на Севере: платите криптовалютой, если хотите, следите за нашей экологической миссией и открывайте культуру в блоге.",
+        "crypto-cta-title": "Принимайте криптовалюту легко",
+        "crypto-cta-desc": "Наша платформа позволяет отелям и гостиничным группам получать оплату в цифровых валютах — без лишних хлопот, с полной прозрачностью и экологичными операциями.",
+        "crypto-cta-btn": "Стать партнером",
         "hero-search-destination-label": "Куда вы едете?",
         "hero-search-country-any": "Выберите страну",
         "hero-search-checkin-label": "Заезд",
@@ -1250,9 +1279,11 @@
           "boreal-why-festivals": "<strong>Фестивали и события:</strong> Наслаждайтесь народными праздниками, концертами под открытым небом и волшебными рождественскими ярмарками."
         },
       sv: {
-        "hero-title": "Ta emot kryptobetalningar utan krångel",
-        "hero-desc": "Vår plattform gör det möjligt för hotell och hotellgrupper att ta emot betalningar i digitala valutor — utan krångel, med full transparens och miljövänlig drift.",
-        "hero-btn": "Bli partner",
+        "hero-title": "En bokningsplattform för Nordeuropa",
+        "hero-desc": "Boreal Horizons är en bokningsplattform för boenden i norr — betala med krypto om du vill, följ vårt miljöarbete och utforska kultur i vår blogg.",
+        "crypto-cta-title": "Ta emot kryptobetalningar utan krångel",
+        "crypto-cta-desc": "Vår plattform gör det möjligt för hotell och hotellgrupper att ta emot betalningar i digitala valutor — utan krångel, med full transparens och miljövänlig drift.",
+        "crypto-cta-btn": "Bli partner",
         "hero-search-destination-label": "Vart ska du?",
         "hero-search-country-any": "Välj land",
         "hero-search-checkin-label": "Incheckning",
@@ -1401,9 +1432,11 @@
           "boreal-why-festivals": "<strong>Festivaler och evenemang:</strong> Upplev livliga folkfester, utomhuskonserter och magiska julmarknader."
         },
       de: {
-        "hero-title": "Kryptozahlungen nahtlos akzeptieren",
-        "hero-desc": "Unsere Plattform ermöglicht es Hotels und Hospitality-Gruppen, Zahlungen in digitalen Währungen zu erhalten – ganz ohne Aufwand, mit voller Transparenz und umweltfreundlichen Abläufen.",
-        "hero-btn": "Werden Sie Partner",
+        "hero-title": "Eine Buchungsplattform für Nordeuropa",
+        "hero-desc": "Boreal Horizons ist eine Buchungsplattform für Aufenthalte im Norden — zahlen Sie wahlweise mit Krypto, begleiten Sie unsere Umweltmission und entdecken Sie Kultur in unserem Blog.",
+        "crypto-cta-title": "Kryptozahlungen nahtlos akzeptieren",
+        "crypto-cta-desc": "Unsere Plattform ermöglicht es Hotels und Hospitality-Gruppen, Zahlungen in digitalen Währungen zu erhalten – ganz ohne Aufwand, mit voller Transparenz und umweltfreundlichen Abläufen.",
+        "crypto-cta-btn": "Werden Sie Partner",
         "hero-search-destination-label": "Wohin geht die Reise?",
         "hero-search-country-any": "Land auswählen",
         "hero-search-checkin-label": "Anreise",
