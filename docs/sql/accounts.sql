@@ -43,7 +43,7 @@ CREATE TABLE accounts (
   -- 'customer' from personal registration, 'business' from business registration.
   account_type        TEXT NOT NULL CHECK (account_type IN ('customer', 'business')),
   company_name        TEXT NOT NULL DEFAULT '' CHECK (company_name = trim(company_name)),
-  -- Form values: independent-hotel, hotel-chain, travel-agency, corporate, other.
+  -- Form values: independent-hotel, hotel-chain, travel-agency, tour-operator, corporate, other.
   -- Empty for a guest account.
   business_type       TEXT NOT NULL DEFAULT '' CHECK (
                         business_type = ''
@@ -51,6 +51,7 @@ CREATE TABLE accounts (
                           'independent-hotel',
                           'hotel-chain',
                           'travel-agency',
+                          'tour-operator',
                           'corporate',
                           'other'
                         )
