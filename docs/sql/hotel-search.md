@@ -4,7 +4,7 @@
 
 The statements live in [`hotel-search.sql`](hotel-search.sql). Dialect is SQLite 3. `instr()` is the substring test; on PostgreSQL use `strpos(haystack, needle) > 0` in its place. `lib/search-db.js` loads that file, the same way `lib/city-pages.js` loads `city-pages.sql`.
 
-The static catalog is 104 cities and 253 hotels. That includes one country-wide landing per region (`scotland.html`, `lithuania.html`, and the other files from `assets/country-stays.js`) for stays that do not sit on a single city listing. `lib/places-without-pages.js` adds Nida, Barentsburg, Pyramiden, and further towns in Scotland, Lithuania, Finland, Sweden, the Faroe Islands, Norway (including Svalbard), and the Åland Islands. Those places have no city HTML file of their own; their hotels are also listed on the matching country landing. Every hotel has its own HTML page, with the shared navbar mounted at the top. The SQL file contains every catalog row and then those pageless places (137 cities, 286 hotels), so `sqlite3` can search the same list the API returns. `lib/search-sql.js` rebuilds the file from those two sources. `scripts/render-country-stays.js` rebuilds the country landings, catalog rows, and `city-pages.sql` entries.
+The static catalog is 104 cities and 253 hotels. That includes one country-wide landing per region (`scotland.html`, `lithuania.html`, and the other files from `assets/country-stays.js`) for stays that do not sit on a single city listing. `lib/places-without-pages.js` adds Nida, Barentsburg, Pyramiden, and further towns in Scotland, Lithuania, Finland, Sweden, the Faroe Islands, Norway (including Svalbard, Lofoten, and fjord towns), and the Åland Islands. Those places have no city HTML file of their own; their hotels are also listed on the matching country landing. Every hotel has its own HTML page, with the shared navbar mounted at the top. The SQL file contains every catalog row and then those pageless places (150 cities, 299 hotels), so `sqlite3` can search the same list the API returns. `lib/search-sql.js` rebuilds the file from those two sources. `scripts/render-country-stays.js` rebuilds the country landings, catalog rows, and `city-pages.sql` entries.
 
 City listing files and hotel pages are grouped by region under `html/cities/`. Aarhus is `html/cities/denmark/aarhus.html`, and Comwell Aarhus is `html/cities/denmark/comwell-aarhus.html`. The region folder is the country name in lowercase, with accents removed and spaces turned into hyphens (`northeast-england`, `aland-islands`, `faroe-islands`). Search result links use that path. A request for an old root filename, such as `/aarhus.html` or `/comwell-aarhus.html`, redirects to the file in its region folder.
 
@@ -237,6 +237,19 @@ Every catalog hotel has its own page in the same region folder as its city. `pag
 | Brodick | Scotland | Brodick Ferry Hotel |
 | Islay | Scotland | Bowmore Harbour Hotel |
 | Jura | Scotland | Craighouse Bay Hotel |
+| Lofoten | Norway | Lofoten Rorbu Hotel |
+| Svolvær | Norway | Svolvær Harbour Hotel |
+| Reine | Norway | Reine Fjord Hotel |
+| Henningsvær | Norway | Henningsvær Pier Hotel |
+| Moskenes | Norway | Moskenes Ferry Hotel |
+| Vesterålen | Norway | Vesterålen Shore House |
+| Andenes | Norway | Andenes Harbour Hotel |
+| Geiranger | Norway | Geiranger Fjord Hotel |
+| Flåm | Norway | Flåm Station Hotel |
+| Ålesund | Norway | Ålesund Harbour Hotel |
+| Røros | Norway | Røros Mining House |
+| Honningsvåg | Norway | Honningsvåg Harbour Hotel |
+| Kirkenes | Norway | Kirkenes Harbour Hotel |
 
 The results card still renders. When `url` is null and the hotel's `cityUrl` is also null, the card says the place has no separate page. When the hotel has no page but the city does, the card links to `cityUrl`.
 

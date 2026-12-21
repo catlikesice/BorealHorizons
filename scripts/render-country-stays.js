@@ -479,6 +479,35 @@ function stringInserts(country) {
   )).join('\n') + '\n';
 }
 
+function statementEnd(sql, start) {
+  let index = start;
+  let inString = false;
+  while (index < sql.length) {
+    const character = sql[index];
+    if (inString) {
+      if (character === "'") {
+        if (sql[index + 1] === "'") {
+          index += 2;
+          continue;
+        }
+        inString = false;
+      }
+      index += 1;
+      continue;
+    }
+    if (character === "'") {
+      inString = true;
+      index += 1;
+      continue;
+    }
+    if (character === ';') {
+      return index + 1;
+    }
+    index += 1;
+  }
+  return -1;
+}
+
 function removeSqlBlock(sql, startNeedle, endAfterHtml) {
   const start = sql.indexOf(startNeedle);
   if (start < 0) {
@@ -496,11 +525,12 @@ function removeSqlBlock(sql, startNeedle, endAfterHtml) {
     }
     end += 3;
   } else {
-    end = sql.indexOf(';', start);
+    // Footer strings contain "&copy;", so the first semicolon is not the
+    // end of the INSERT.
+    end = statementEnd(sql, start);
     if (end < 0) {
       throw new Error('Missing SQL statement end after ' + startNeedle);
     }
-    end += 1;
   }
   while (sql[end] === '\n') {
     end += 1;

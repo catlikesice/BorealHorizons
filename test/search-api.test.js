@@ -217,6 +217,64 @@ test('Brodick is returned with an Isle of Arran search', async () => {
   assert.equal(fs.existsSync(path.join(root, 'isle-of-arran.html')), false);
 });
 
+test('Norway towns without pages are searchable', async () => {
+  const places = [
+    { q: 'Lofoten', city: 'Lofoten', country: 'Norway', hotel: 'Lofoten Rorbu Hotel', file: 'lofoten.html' },
+    { q: 'Svolvaer', city: 'Svolvær', country: 'Norway', hotel: 'Svolvær Harbour Hotel', file: 'svolvaer.html' },
+    { q: 'Reine', city: 'Reine', country: 'Norway', hotel: 'Reine Fjord Hotel', file: 'reine.html' },
+    { q: 'Henningsvaer', city: 'Henningsvær', country: 'Norway', hotel: 'Henningsvær Pier Hotel', file: 'henningsvaer.html' },
+    { q: 'Moskenes', city: 'Moskenes', country: 'Norway', hotel: 'Moskenes Ferry Hotel', file: 'moskenes.html' },
+    { q: 'Vesteralen', city: 'Vesterålen', country: 'Norway', hotel: 'Vesterålen Shore House', file: 'vesteralen.html' },
+    { q: 'Andenes', city: 'Andenes', country: 'Norway', hotel: 'Andenes Harbour Hotel', file: 'andenes.html' },
+    { q: 'Geiranger', city: 'Geiranger', country: 'Norway', hotel: 'Geiranger Fjord Hotel', file: 'geiranger.html' },
+    { q: 'Flam', city: 'Flåm', country: 'Norway', hotel: 'Flåm Station Hotel', file: 'flam.html' },
+    { q: 'Alesund', city: 'Ålesund', country: 'Norway', hotel: 'Ålesund Harbour Hotel', file: 'alesund.html' },
+    { q: 'Roros', city: 'Røros', country: 'Norway', hotel: 'Røros Mining House', file: 'roros.html' },
+    { q: 'Honningsvag', city: 'Honningsvåg', country: 'Norway', hotel: 'Honningsvåg Harbour Hotel', file: 'honningsvag.html' },
+    { q: 'Kirkenes', city: 'Kirkenes', country: 'Norway', hotel: 'Kirkenes Harbour Hotel', file: 'kirkenes.html' }
+  ];
+
+  for (const place of places) {
+    assert.equal(fs.existsSync(path.join(root, place.file)), false, place.file + ' should not exist');
+    const body = await searchFor(place.q);
+    const city = body.cities.find((item) => item.name === place.city);
+    assert.ok(city, place.city + ' should be returned');
+    assert.equal(city.country, place.country);
+    assert.equal(city.url, null);
+    const hotel = body.hotels.find((item) => item.name === place.hotel);
+    assert.ok(hotel, place.hotel + ' should be returned');
+    assert.equal(hotel.city, place.city);
+    assert.equal(hotel.country, place.country);
+    assert.ok(hotel.url);
+    assert.notEqual(hotel.url, place.file);
+    assert.equal(fs.existsSync(path.join(root, hotel.url)), true);
+    assert.equal(hotel.cityUrl, null);
+  }
+});
+
+test('Svolvær is returned with a Lofoten search', async () => {
+  const body = await searchFor('Lofoten');
+  assert.ok(body.cities.some((city) => city.name === 'Lofoten' && city.country === 'Norway'));
+  const hotel = body.hotels.find((item) => item.name === 'Svolvær Harbour Hotel');
+  assert.ok(hotel, 'Svolvær Harbour Hotel should match Lofoten');
+  assert.equal(hotel.city, 'Svolvær');
+  assert.equal(hotel.country, 'Norway');
+  assert.equal(hotel.url, 'html/cities/norway/svolvaer-harbour-hotel.html');
+  assert.equal(fs.existsSync(path.join(root, hotel.url)), true);
+});
+
+test('Andenes is returned with a Vesterålen search', async () => {
+  const body = await searchFor('Vesterålen');
+  assert.ok(body.cities.some((city) => city.name === 'Vesterålen' && city.country === 'Norway'));
+  const hotel = body.hotels.find((item) => item.name === 'Andenes Harbour Hotel');
+  assert.ok(hotel, 'Andenes Harbour Hotel should match Vesterålen');
+  assert.equal(hotel.city, 'Andenes');
+  assert.equal(hotel.country, 'Norway');
+  assert.equal(hotel.url, 'html/cities/norway/andenes-harbour-hotel.html');
+  assert.equal(hotel.cityUrl, null);
+  assert.equal(fs.existsSync(path.join(root, hotel.url)), true);
+});
+
 test('other named places without pages are searchable', async () => {
   const places = [
     { q: 'Jukkasjärvi', city: 'Jukkasjärvi', country: 'Sweden', hotel: 'Icehotel Jukkasjärvi', file: 'jukkasjarvi.html' },
@@ -619,6 +677,12 @@ test('destination labels include places that have no page', async () => {
   assert.ok(body.labels.includes('Savonlinna Castle Hotel — Savonlinna'));
   assert.ok(body.labels.includes('Gjógv'));
   assert.ok(body.labels.includes('Ny-Ålesund'));
+  assert.ok(body.labels.includes('Lofoten'));
+  assert.ok(body.labels.includes('Svolvær'));
+  assert.ok(body.labels.includes('Svolvær Harbour Hotel — Svolvær'));
+  assert.ok(body.labels.includes('Geiranger'));
+  assert.ok(body.labels.includes('Ålesund'));
+  assert.ok(body.labels.includes('Kirkenes'));
   assert.ok(body.labels.includes('Isle of Skye'));
   assert.ok(body.labels.includes('Skye Cuillin Hotel — Isle of Skye'));
   assert.ok(body.labels.includes('Kirkwall'));
