@@ -75,3 +75,12 @@ test('Scotland country stays include island and ferry-port hotels', () => {
   assert.ok(hotels.some((hotel) => hotel.name === 'Bowmore Harbour Hotel'));
   assert.ok(listCityPages().some((page) => page.page_url === 'html/cities/scotland/scotland.html'));
 });
+
+test('Norway country stays include Lofoten, fjord, and harbour hotels', () => {
+  const hotels = hotelsFor('html/cities/norway/norway.html');
+  assert.ok(hotels.length >= 16);
+  assert.ok(hotels.some((hotel) => hotel.name === 'Lofoten Rorbu Hotel'));
+  assert.ok(hotels.some((hotel) => hotel.name === 'Geiranger Fjord Hotel'));
+  assert.ok(hotels.some((hotel) => hotel.name === 'Ny-Ålesund Polar Lodge'));
+  assert.ok(listCityPages().some((page) => page.page_url === 'html/cities/norway/norway.html'));
+});

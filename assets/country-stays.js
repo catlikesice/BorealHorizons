@@ -83,7 +83,7 @@
       id: 'norway',
       name: 'Norway',
       page: 'html/cities/norway/norway.html',
-      summary: 'Svalbard and regional stays outside the main Norwegian city listings.'
+      summary: 'Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.'
     },
     {
       id: 'scotland',

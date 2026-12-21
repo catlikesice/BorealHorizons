@@ -21880,7 +21880,7 @@ INSERT INTO city_pages (page_url, title, city_name, country, heading, header_tit
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotels across Norway</title>
-    <meta name="description" content="Svalbard and regional stays outside the main Norwegian city listings.">
+    <meta name="description" content="Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.">
     <link rel="stylesheet" href="styles.css">
     <style>
         .booking-header {
@@ -22040,7 +22040,7 @@ INSERT INTO city_pages (page_url, title, city_name, country, heading, header_tit
 
     <div class="booking-container">
         <h2 id="available-hotels" data-city="Norway">Available Hotels across Norway</h2>
-        <p class="country-stays-intro" id="country-stays-intro">Svalbard and regional stays outside the main Norwegian city listings.</p>
+        <p class="country-stays-intro" id="country-stays-intro">Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.</p>
         <div class="currency-selector">
             <label for="currency" id="currency-label">Select Currency:</label>
                         <select id="currency" onchange="updatePrices()">
@@ -22063,12 +22063,93 @@ INSERT INTO city_pages (page_url, title, city_name, country, heading, header_tit
         </div>
         <div class="hotel-list">
             <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Ålesund Harbour Hotel">
+                <h3>Ålesund Harbour Hotel</h3>
+                <div class="hotel-chain">Ålesund</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Harbour hotel in Ålesund, among the Art Nouveau streets above the passenger quay.</p>
+                <a href="html/cities/norway/alesund-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Andenes Harbour Hotel">
+                <h3>Andenes Harbour Hotel</h3>
+                <div class="hotel-chain">Andenes</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Harbour hotel in Andenes, the whale-watching port on Andøya in Vesterålen.</p>
+                <a href="html/cities/norway/andenes-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
                 <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Barentsburg Guesthouse">
                 <h3>Barentsburg Guesthouse</h3>
                 <div class="hotel-chain">Barentsburg</div>
                 <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
                 <p>Compact guesthouse in Barentsburg, above the harbour and the historic mining settlement.</p>
                 <a href="html/cities/norway/barentsburg-guesthouse.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Flåm Station Hotel">
+                <h3>Flåm Station Hotel</h3>
+                <div class="hotel-chain">Flåm</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Station hotel in Flåm, beside the Aurlandsfjord quay and the Flåm Railway.</p>
+                <a href="html/cities/norway/flam-station-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Geiranger Fjord Hotel">
+                <h3>Geiranger Fjord Hotel</h3>
+                <div class="hotel-chain">Geiranger</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Fjord hotel in Geiranger, a short walk from the cruise quay and the waterfall road.</p>
+                <a href="html/cities/norway/geiranger-fjord-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Henningsvær Pier Hotel">
+                <h3>Henningsvær Pier Hotel</h3>
+                <div class="hotel-chain">Henningsvær</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Pier hotel in Henningsvær, on the Lofoten islets linked by short bridges.</p>
+                <a href="html/cities/norway/henningsvaer-pier-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Honningsvåg Harbour Hotel">
+                <h3>Honningsvåg Harbour Hotel</h3>
+                <div class="hotel-chain">Honningsvåg</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Harbour hotel in Honningsvåg, the fishing port on Magerøya below Nordkapp.</p>
+                <a href="html/cities/norway/honningsvag-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Kirkenes Harbour Hotel">
+                <h3>Kirkenes Harbour Hotel</h3>
+                <div class="hotel-chain">Kirkenes</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Harbour hotel in Kirkenes, the Hurtigruten port on the fjord near the Russian border.</p>
+                <a href="html/cities/norway/kirkenes-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&amp;w=400&amp;q=80" alt="Lofoten Rorbu Hotel">
+                <h3>Lofoten Rorbu Hotel</h3>
+                <div class="hotel-chain">Lofoten</div>
+                <div class="price" data-eth="0.09" data-btc="0.0015" data-usdt="256">0.09 ETH / night</div>
+                <p>Harbour hotel in Lofoten, with views toward the fishing villages and the sea cliffs.</p>
+                <a href="html/cities/norway/lofoten-rorbu-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Moskenes Ferry Hotel">
+                <h3>Moskenes Ferry Hotel</h3>
+                <div class="hotel-chain">Moskenes</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Harbour hotel in Moskenes, where the mainland ferry meets the Lofoten road.</p>
+                <a href="html/cities/norway/moskenes-ferry-hotel.html" class="book-link">View &amp; Book</a>
             </div>
 
             <div class="hotel-card">
@@ -22087,6 +22168,42 @@ INSERT INTO city_pages (page_url, title, city_name, country, heading, header_tit
                 <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
                 <p>Simple harbour stay in Pyramiden for guided visits to the preserved mining town.</p>
                 <a href="html/cities/norway/pyramiden-harbour-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Reine Fjord Hotel">
+                <h3>Reine Fjord Hotel</h3>
+                <div class="hotel-chain">Reine</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Fjord hotel in Reine, on the waterfront of the Lofoten fishing village.</p>
+                <a href="html/cities/norway/reine-fjord-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Røros Mining House">
+                <h3>Røros Mining House</h3>
+                <div class="hotel-chain">Røros</div>
+                <div class="price" data-eth="0.07" data-btc="0.0012" data-usdt="199">0.07 ETH / night</div>
+                <p>Timber house in Røros, among the wooden streets of the old copper-mining town.</p>
+                <a href="html/cities/norway/roros-mining-house.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&amp;w=400&amp;q=80" alt="Svolvær Harbour Hotel">
+                <h3>Svolvær Harbour Hotel</h3>
+                <div class="hotel-chain">Svolvær</div>
+                <div class="price" data-eth="0.08" data-btc="0.0013" data-usdt="228">0.08 ETH / night</div>
+                <p>Harbour hotel in Svolvær, beside the Lofoten ferry quay and the fishing boats.</p>
+                <a href="html/cities/norway/svolvaer-harbour-hotel.html" class="book-link">View &amp; Book</a>
+            </div>
+
+            <div class="hotel-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&amp;w=400&amp;q=80" alt="Vesterålen Shore House">
+                <h3>Vesterålen Shore House</h3>
+                <div class="hotel-chain">Vesterålen</div>
+                <div class="price" data-eth="0.06" data-btc="0.001" data-usdt="171">0.06 ETH / night</div>
+                <p>Shore house on Vesterålen, between the fishing villages and the Atlantic beaches north of Lofoten.</p>
+                <a href="html/cities/norway/vesteralen-shore-house.html" class="book-link">View &amp; Book</a>
             </div>
         </div>
     </div>
@@ -22107,7 +22224,7 @@ const translations = {
         "booking-header-title": "Boreal Horizons",
         "booking-header-desc": "Book your stay with secure crypto payments, and pay in fiat too.",
         "available-hotels": "Available Hotels across {city}",
-        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-intro": "Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.",
         "country-stays-empty": "Stays outside the main town listings will be added here.",
         "currency-label": "Select Currency:",
         "back-link-text": "Back to Booking",
@@ -22117,7 +22234,7 @@ const translations = {
         "booking-header-title": "Boreal Horizons",
         "booking-header-desc": "Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате",
         "available-hotels": "Доступные отели по стране: {city}",
-        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-intro": "Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.",
         "country-stays-empty": "Проживание вне основных городских списков будет добавлено здесь.",
         "currency-label": "Выберите валюту:",
         "back-link-text": "Назад к бронированию",
@@ -22127,7 +22244,7 @@ const translations = {
         "booking-header-title": "Boreal Horizons",
         "booking-header-desc": "Boka din vistelse med säkra kryptobetalningar, och betala i fiat också",
         "available-hotels": "Tillgängliga hotell i hela {city}",
-        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-intro": "Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.",
         "country-stays-empty": "Boenden utanför huvudstädernas listor läggs till här.",
         "currency-label": "Välj valuta:",
         "back-link-text": "Tillbaka till bokningen",
@@ -22137,7 +22254,7 @@ const translations = {
         "booking-header-title": "Boreal Horizons",
         "booking-header-desc": "Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat",
         "available-hotels": "Verfügbare Hotels in ganz {city}",
-        "country-stays-intro": "Svalbard and regional stays outside the main Norwegian city listings.",
+        "country-stays-intro": "Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.",
         "country-stays-empty": "Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.",
         "currency-label": "Währung auswählen:",
         "back-link-text": "Zurück zur Buchung",
@@ -23123,9 +23240,22 @@ INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, ch
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 2, 'Hotel Nida Marina', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Hotel Nida Marina', 'Nida', '0.07 ETH / night', 0.07, 0.0012, 199, 'Lagoon-side hotel in Nida with dune views and a short walk to the fishing harbour.', 'html/cities/lithuania/hotel-nida-marina.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 3, 'Palanga Dune Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Palanga Dune Hotel', 'Palanga', '0.05 ETH / night', 0.05, 0.0008, 142, 'Pine-backed hotel in Palanga, between the botanical park and the Baltic beach.', 'html/cities/lithuania/palanga-dune-hotel.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/lithuania/lithuania.html', 4, 'Trakai Lake House', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Trakai Lake House', 'Trakai', '0.05 ETH / night', 0.05, 0.0008, 142, 'Lakeside house in Trakai, a short walk from the island castle.', 'html/cities/lithuania/trakai-lake-house.html', 'View & Book');
-INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 1, 'Barentsburg Guesthouse', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Barentsburg Guesthouse', 'Barentsburg', '0.09 ETH / night', 0.09, 0.0015, 256, 'Compact guesthouse in Barentsburg, above the harbour and the historic mining settlement.', 'html/cities/norway/barentsburg-guesthouse.html', 'View & Book');
-INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 2, 'Ny-Ålesund Polar Lodge', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Ny-Ålesund Polar Lodge', 'Ny-Ålesund', '0.12 ETH / night', 0.12, 0.002, 341, 'Small lodge in Ny-Ålesund, the research settlement on Kongsfjorden.', 'html/cities/norway/ny-alesund-polar-lodge.html', 'View & Book');
-INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 3, 'Pyramiden Harbour House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Pyramiden Harbour House', 'Pyramiden', '0.08 ETH / night', 0.08, 0.0013, 228, 'Simple harbour stay in Pyramiden for guided visits to the preserved mining town.', 'html/cities/norway/pyramiden-harbour-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 1, 'Ålesund Harbour Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Ålesund Harbour Hotel', 'Ålesund', '0.08 ETH / night', 0.08, 0.0013, 228, 'Harbour hotel in Ålesund, among the Art Nouveau streets above the passenger quay.', 'html/cities/norway/alesund-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 2, 'Andenes Harbour Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Andenes Harbour Hotel', 'Andenes', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Andenes, the whale-watching port on Andøya in Vesterålen.', 'html/cities/norway/andenes-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 3, 'Barentsburg Guesthouse', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Barentsburg Guesthouse', 'Barentsburg', '0.09 ETH / night', 0.09, 0.0015, 256, 'Compact guesthouse in Barentsburg, above the harbour and the historic mining settlement.', 'html/cities/norway/barentsburg-guesthouse.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 4, 'Flåm Station Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Flåm Station Hotel', 'Flåm', '0.08 ETH / night', 0.08, 0.0013, 228, 'Station hotel in Flåm, beside the Aurlandsfjord quay and the Flåm Railway.', 'html/cities/norway/flam-station-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 5, 'Geiranger Fjord Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Geiranger Fjord Hotel', 'Geiranger', '0.09 ETH / night', 0.09, 0.0015, 256, 'Fjord hotel in Geiranger, a short walk from the cruise quay and the waterfall road.', 'html/cities/norway/geiranger-fjord-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 6, 'Henningsvær Pier Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Henningsvær Pier Hotel', 'Henningsvær', '0.07 ETH / night', 0.07, 0.0012, 199, 'Pier hotel in Henningsvær, on the Lofoten islets linked by short bridges.', 'html/cities/norway/henningsvaer-pier-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 7, 'Honningsvåg Harbour Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Honningsvåg Harbour Hotel', 'Honningsvåg', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Honningsvåg, the fishing port on Magerøya below Nordkapp.', 'html/cities/norway/honningsvag-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 8, 'Kirkenes Harbour Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Kirkenes Harbour Hotel', 'Kirkenes', '0.08 ETH / night', 0.08, 0.0013, 228, 'Harbour hotel in Kirkenes, the Hurtigruten port on the fjord near the Russian border.', 'html/cities/norway/kirkenes-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 9, 'Lofoten Rorbu Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Lofoten Rorbu Hotel', 'Lofoten', '0.09 ETH / night', 0.09, 0.0015, 256, 'Harbour hotel in Lofoten, with views toward the fishing villages and the sea cliffs.', 'html/cities/norway/lofoten-rorbu-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 10, 'Moskenes Ferry Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Moskenes Ferry Hotel', 'Moskenes', '0.06 ETH / night', 0.06, 0.001, 171, 'Harbour hotel in Moskenes, where the mainland ferry meets the Lofoten road.', 'html/cities/norway/moskenes-ferry-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 11, 'Ny-Ålesund Polar Lodge', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Ny-Ålesund Polar Lodge', 'Ny-Ålesund', '0.12 ETH / night', 0.12, 0.002, 341, 'Small lodge in Ny-Ålesund, the research settlement on Kongsfjorden.', 'html/cities/norway/ny-alesund-polar-lodge.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 12, 'Pyramiden Harbour House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Pyramiden Harbour House', 'Pyramiden', '0.08 ETH / night', 0.08, 0.0013, 228, 'Simple harbour stay in Pyramiden for guided visits to the preserved mining town.', 'html/cities/norway/pyramiden-harbour-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 13, 'Reine Fjord Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Reine Fjord Hotel', 'Reine', '0.07 ETH / night', 0.07, 0.0012, 199, 'Fjord hotel in Reine, on the waterfront of the Lofoten fishing village.', 'html/cities/norway/reine-fjord-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 14, 'Røros Mining House', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Røros Mining House', 'Røros', '0.07 ETH / night', 0.07, 0.0012, 199, 'Timber house in Røros, among the wooden streets of the old copper-mining town.', 'html/cities/norway/roros-mining-house.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 15, 'Svolvær Harbour Hotel', 'https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80', 'Svolvær Harbour Hotel', 'Svolvær', '0.08 ETH / night', 0.08, 0.0013, 228, 'Harbour hotel in Svolvær, beside the Lofoten ferry quay and the fishing boats.', 'html/cities/norway/svolvaer-harbour-hotel.html', 'View & Book');
+INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/norway/norway.html', 16, 'Vesterålen Shore House', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Vesterålen Shore House', 'Vesterålen', '0.06 ETH / night', 0.06, 0.001, 171, 'Shore house on Vesterålen, between the fishing villages and the Atlantic beaches north of Lofoten.', 'html/cities/norway/vesteralen-shore-house.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 1, 'Armadale Pier Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Armadale Pier Hotel', 'Armadale', '0.06 ETH / night', 0.06, 0.001, 171, 'Pier hotel in Armadale, where the Mallaig ferry meets the Sleat peninsula.', 'html/cities/scotland/armadale-pier-hotel.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 2, 'Bowmore Harbour Hotel', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80', 'Bowmore Harbour Hotel', 'Islay', '0.07 ETH / night', 0.07, 0.0012, 199, 'Harbour hotel in Bowmore, on Loch Indaal on the Isle of Islay.', 'html/cities/scotland/bowmore-harbour-hotel.html', 'View & Book');
 INSERT INTO city_page_hotels (page_url, position, name, image_url, image_alt, chain_name, price_label, price_eth, price_btc, price_usdt, description, book_url, book_label) VALUES ('html/cities/scotland/scotland.html', 3, 'Broadford Bay Hotel', 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80', 'Broadford Bay Hotel', 'Broadford', '0.07 ETH / night', 0.07, 0.0012, 199, 'Bay hotel in Broadford, on the south-east shore of the Isle of Skye.', 'html/cities/scotland/broadford-bay-hotel.html', 'View & Book');
@@ -35164,7 +35294,7 @@ INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'booking-header-title', 'Boreal Horizons');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'booking-header-desc', 'Book your stay with secure crypto payments, and pay in fiat too.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'available-hotels', 'Available Hotels across {city}');
-INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'country-stays-intro', 'Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'country-stays-empty', 'Stays outside the main town listings will be added here.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'currency-label', 'Select Currency:');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'en', 'back-link-text', 'Back to Booking');
@@ -35172,7 +35302,7 @@ INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'booking-header-title', 'Boreal Horizons');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'booking-header-desc', 'Забронируйте проживание с безопасными криптоплатежами и дополнительной оплатой в фиате');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'available-hotels', 'Доступные отели по стране: {city}');
-INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'country-stays-intro', 'Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'country-stays-empty', 'Проживание вне основных городских списков будет добавлено здесь.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'currency-label', 'Выберите валюту:');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'ru', 'back-link-text', 'Назад к бронированию');
@@ -35180,7 +35310,7 @@ INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'booking-header-title', 'Boreal Horizons');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'booking-header-desc', 'Boka din vistelse med säkra kryptobetalningar, och betala i fiat också');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'available-hotels', 'Tillgängliga hotell i hela {city}');
-INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'country-stays-intro', 'Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'country-stays-empty', 'Boenden utanför huvudstädernas listor läggs till här.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'currency-label', 'Välj valuta:');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'sv', 'back-link-text', 'Tillbaka till bokningen');
@@ -35188,7 +35318,7 @@ INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'booking-header-title', 'Boreal Horizons');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'booking-header-desc', 'Buchen Sie Ihren Aufenthalt mit sicheren Krypto-Zahlungen und zusätzlich in Fiat');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'available-hotels', 'Verfügbare Hotels in ganz {city}');
-INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'country-stays-intro', 'Svalbard and regional stays outside the main Norwegian city listings.');
+INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'country-stays-intro', 'Lofoten, fjord, and Svalbard stays outside the main Norwegian city listings.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'country-stays-empty', 'Unterkünfte außerhalb der städtischen Listen werden hier ergänzt.');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'currency-label', 'Währung auswählen:');
 INSERT INTO city_page_strings (page_url, lang, string_key, value) VALUES ('html/cities/norway/norway.html', 'de', 'back-link-text', 'Zurück zur Buchung');
