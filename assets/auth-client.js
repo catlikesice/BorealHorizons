@@ -836,6 +836,7 @@
       'independent-hotel': 'Independent hotel',
       'hotel-chain': 'Hotel chain',
       'travel-agency': 'Travel agency',
+      'tour-operator': 'Tour operator',
       'corporate': 'Corporate travel',
       'other': 'Other'
     };

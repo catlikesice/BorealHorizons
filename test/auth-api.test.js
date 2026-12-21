@@ -170,6 +170,34 @@ test('registers a business account with a local postal address', async () => {
   assert.match(created.data.user.addressFormatted, /Rīga/);
 });
 
+test('registers a business account as a tour operator', async () => {
+  const created = await jsonRequest('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Mara Liepa',
+      email: 'tours-' + Date.now() + '@operators.example',
+      password: 'password123',
+      accountType: 'business',
+      companyName: 'Baltic Ridge Tours',
+      businessType: 'tour-operator',
+      country: 'Latvia',
+      address: {
+        streetName: 'Brīvības iela',
+        houseNumber: '76',
+        apartment: '3',
+        postalCode: '1011',
+        city: 'Rīga'
+      }
+    })
+  });
+
+  assert.equal(created.status, 201, created.data && created.data.error);
+  assert.equal(created.data.user.accountType, 'business');
+  assert.equal(created.data.user.businessType, 'tour-operator');
+  assert.equal(created.data.user.companyName, 'Baltic Ridge Tours');
+});
+
 test('rejects duplicate emails, bad passwords, and missing sessions', async () => {
   const email = 'dupe-' + Date.now() + '@example.com';
   const first = await jsonRequest('/api/auth/register', {

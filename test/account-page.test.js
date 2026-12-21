@@ -90,6 +90,18 @@ test('account dropdown shows the signed-in full name instead of the email', () =
   );
 });
 
+test('business registration offers tour operator as a business type', () => {
+  const html = fs.readFileSync(path.join(root, 'business-register.html'), 'utf8');
+  const auth = fs.readFileSync(path.join(root, 'assets/auth-client.js'), 'utf8');
+  const portal = fs.readFileSync(path.join(root, 'assets/business-portal.js'), 'utf8');
+  const sql = fs.readFileSync(path.join(root, 'docs/sql/accounts.sql'), 'utf8');
+  assert.match(html, /<option value="tour-operator">Tour operator<\/option>/);
+  assert.match(html, /<option value="travel-agency">Travel agency<\/option>/);
+  assert.match(auth, /'tour-operator': 'Tour operator'/);
+  assert.match(portal, /'tour-operator': 'Tour operator'/);
+  assert.match(sql, /'tour-operator'/);
+});
+
 test('business account portal shows the company name instead of the representative', () => {
   const html = fs.readFileSync(path.join(root, 'account.html'), 'utf8');
   const portal = fs.readFileSync(path.join(root, 'assets/business-portal.js'), 'utf8');

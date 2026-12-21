@@ -17,7 +17,7 @@ The statements live in [`accounts.sql`](accounts.sql). Dialect is SQLite 3.
 | `email` | `email` | Lowercased. One account per email |
 | `account_type` | `accountType` | `customer` or `business` |
 | `company_name` | `companyName` | Required, at least 2 characters, when `account_type` is `business` |
-| `business_type` | `businessType` | `independent-hotel`, `hotel-chain`, `travel-agency`, `corporate`, or `other`. Empty for a guest |
+| `business_type` | `businessType` | `independent-hotel`, `hotel-chain`, `travel-agency`, `tour-operator`, `corporate`, or `other`. Empty for a guest |
 | `phone` | `phone` | Optional |
 | `vat_id` | `vatId` | Optional VAT or business id |
 | `website` | `website` | Optional. When set, it must contain a dot |
