@@ -1,0 +1,12 @@
+---
+description: This workspace is the existing Boreal Horizons site; do not start from scratch
+alwaysApply: true
+---
+
+# This is Boreal Horizons
+
+The repository is `catlikesice/BorealHorizons`, a live Northern Europe travel-booking site. Continue from the current pages, catalog, API, and tests.
+
+Read `AGENTS.md` before editing. Do not scaffold a new app, replace the multi-page HTML site, or invent a different product.
+
+Shared navbar, language, login, and footer behavior live in `site-preferences.js`, `assets/nav-rail.js`, `assets/nav-translations.js`, and `assets/site-footer.js`. Edit those files instead of copying chrome into every page.
