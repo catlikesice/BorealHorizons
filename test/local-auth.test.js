@@ -241,6 +241,34 @@ test('replaces a forgotten password and signs out old sessions', () => {
   );
 });
 
+test('deletes a local account only after the current password matches', () => {
+  const auth = LocalAuth.create({ storage: memoryStorage() });
+  const created = auth.register({
+    name: 'Ada Guest',
+    email: 'ada-delete@example.com',
+    password: 'password123',
+    birthDate: '15/03/1990'
+  });
+
+  assert.throws(
+    () => auth.deleteAccount(created.token, { password: '' }),
+    (error) => error.status === 400 && /password/i.test(error.message)
+  );
+  assert.throws(
+    () => auth.deleteAccount(created.token, { password: 'wrong-password' }),
+    (error) => error.status === 401
+  );
+  assert.equal(auth.me(created.token).user.email, 'ada-delete@example.com');
+
+  const deleted = auth.deleteAccount(created.token, { password: 'password123' });
+  assert.equal(deleted.userId, created.user.id);
+  assert.equal(auth.me(created.token), null);
+  assert.throws(
+    () => auth.login({ email: 'ada-delete@example.com', password: 'password123' }),
+    { status: 401 }
+  );
+});
+
 test('login page links to forgot password', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'login.html'), 'utf8');
   assert.match(html, /href="forgot-password\.html"/);

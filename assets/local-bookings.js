@@ -67,6 +67,19 @@
         });
     }
 
+    function removeForUser(userId) {
+      var ownerId = String(userId || '').trim();
+      if (!ownerId) {
+        return 0;
+      }
+      var bookings = allBookings();
+      var next = bookings.filter(function (booking) {
+        return !(booking && booking.userId === ownerId);
+      });
+      writeJson(storage, BOOKINGS_KEY, next);
+      return bookings.length - next.length;
+    }
+
     function createBooking(userId, payload, options) {
       var opts = options || {};
       var record = BookingRecords.createRecord(userId, payload, {
@@ -81,7 +94,8 @@
 
     return {
       list: list,
-      create: createBooking
+      create: createBooking,
+      removeForUser: removeForUser
     };
   }
 

@@ -86,6 +86,19 @@
       return PropertyRecords.publicProperty(next);
     }
 
+    function removeForUser(userId) {
+      var ownerId = String(userId || '').trim();
+      if (!ownerId) {
+        return 0;
+      }
+      var properties = allProperties();
+      var next = properties.filter(function (property) {
+        return !(property && property.userId === ownerId);
+      });
+      writeJson(storage, PROPERTIES_KEY, next);
+      return properties.length - next.length;
+    }
+
     function removeProperty(userId, propertyId) {
       var ownerId = String(userId || '').trim();
       var id = String(propertyId || '').trim();
@@ -107,7 +120,8 @@
       list: list,
       create: createProperty,
       update: updateProperty,
-      remove: removeProperty
+      remove: removeProperty,
+      removeForUser: removeForUser
     };
   }
 

@@ -3354,6 +3354,28 @@ body > header.header-bar {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 
+.btn--danger {
+  background: #8b1e1e;
+  color: #fff;
+}
+
+.account-delete {
+  margin-top: 0.95rem;
+}
+
+.account-delete__confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.2rem 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.account-delete__confirm input {
+  margin-top: 0.2rem;
+}
+
 @media (max-width: 720px) {
   .account-grid,
   .account-settings {

@@ -416,6 +416,42 @@
       return { message: message, updated: true };
     }
 
+    function deleteAccount(token, payload) {
+      var password = String((payload && payload.password) || '');
+      var sessions = readJson(storage, SESSIONS_KEY, {});
+      var session = token ? sessions[token] : null;
+      if (!session) {
+        fail(401, 'Not authenticated.');
+      }
+      if (!password) {
+        fail(400, 'Enter your current password to delete your account.');
+      }
+
+      var users = readJson(storage, USERS_KEY, []);
+      var index = -1;
+      var i;
+      for (i = 0; i < users.length; i += 1) {
+        if (users[i].id === session.userId) {
+          index = i;
+          break;
+        }
+      }
+      if (index === -1) {
+        fail(401, 'Not authenticated.');
+      }
+
+      var hashed = hashPassword(password, users[index].passwordSalt);
+      if (hashed.hash !== users[index].passwordHash) {
+        fail(401, 'Current password is incorrect.');
+      }
+
+      var userId = users[index].id;
+      users.splice(index, 1);
+      writeJson(storage, USERS_KEY, users);
+      clearSessionsForUser(userId);
+      return { message: 'Account deleted.', userId: userId };
+    }
+
     function logout(token) {
       if (!token) {
         return { message: 'Logged out successfully.' };
@@ -448,6 +484,7 @@
       logout: logout,
       me: me,
       updateProfile: updateProfile,
+      deleteAccount: deleteAccount,
       resetPassword: resetPassword
     };
   }
