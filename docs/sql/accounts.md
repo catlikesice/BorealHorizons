@@ -34,6 +34,8 @@ A business row must have a company name, a business type, a country, `address_js
 
 A signed-in person can change their name, email, and photo with `POST /api/auth/profile`. The personal account page sends those fields from Profile & settings. A guest birth date is required at registration and on that form, and the person must be at least 18. A new email has to be valid, unique, and confirmed with the current password. `photo` is the data URL above, or an empty string to remove it. The password hash never changes on that route, and the session stays on the same account id.
 
+A signed-in person can delete their own account with `POST /api/auth/delete` and the current password. That removes the account row, its sessions, and the bookings or business locations stored for that account id. The account page offers the same action on Profile & settings for guest and business accounts.
+
 `address_json` uses the keys produced by `CountryAddress.validateAddress` for that country (`streetName`, `houseNumber`, `postalCode`, and the optional local fields such as `apartment` or `floor`). Store the normalized postal code, for example `LV-1011`, not the digits the person typed.
 
 ## Listing the people

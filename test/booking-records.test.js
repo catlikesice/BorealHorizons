@@ -156,6 +156,10 @@ test('local bookings store only returns trips for the signed-in user', () => {
   assert.equal(mine.length, 1);
   assert.equal(mine[0].propertyName, 'Scandic Copenhagen');
   assert.equal(store.list('user-b')[0].propertyName, 'Grand Hotel Kempinski Riga');
+
+  store.removeForUser('user-a');
+  assert.deepEqual(store.list('user-a'), []);
+  assert.equal(store.list('user-b').length, 1);
 });
 
 test('refuses stays and events more than a year ahead', () => {

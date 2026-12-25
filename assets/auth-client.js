@@ -213,6 +213,49 @@
     }
   }
 
+  function clearOwnedLocalRecords(userId) {
+    if (!userId) {
+      return;
+    }
+    if (localBookings && typeof localBookings.removeForUser === 'function') {
+      localBookings.removeForUser(userId);
+    }
+    if (localProperties && typeof localProperties.removeForUser === 'function') {
+      localProperties.removeForUser(userId);
+    }
+  }
+
+  async function deleteAccount(payload) {
+    const token = getToken();
+    const user = getStoredUser();
+    const userId = user && user.id ? user.id : '';
+    const body = payload || {};
+    try {
+      const data = await request('/api/auth/delete', {
+        method: 'POST',
+        body: JSON.stringify({ password: body.password || '' })
+      });
+      if (localAccounts && typeof localAccounts.deleteAccount === 'function') {
+        try {
+          localAccounts.deleteAccount(token, body);
+        } catch (error) {
+          // The server already deleted the account. A local copy is optional.
+        }
+      }
+      clearOwnedLocalRecords(userId);
+      clearSession();
+      return data;
+    } catch (error) {
+      if (!shouldUseLocalFallback(error) || !localAccounts) {
+        throw error;
+      }
+      const data = localAccounts.deleteAccount(token, body);
+      clearOwnedLocalRecords((data && data.userId) || userId);
+      clearSession();
+      return data;
+    }
+  }
+
   async function logout() {
     const token = getToken();
     try {
@@ -1238,6 +1281,67 @@
           });
       });
     }
+
+    bindDeleteAccountForm('account-delete-form', 'account-delete-password', 'account-delete-confirm', 'account-delete-status', 'account-delete-save');
+    bindDeleteAccountForm('business-delete-form', 'business-delete-password', 'business-delete-confirm', 'business-delete-status', 'business-delete-save');
+  }
+
+  function bindDeleteAccountForm(formId, passwordId, confirmId, statusId, buttonId) {
+    const form = document.getElementById(formId);
+    if (!form || form.getAttribute('data-bound')) {
+      return;
+    }
+    form.setAttribute('data-bound', 'true');
+    const passwordInput = document.getElementById(passwordId);
+    const confirmInput = document.getElementById(confirmId);
+    const saveBtn = document.getElementById(buttonId);
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const password = passwordInput ? passwordInput.value : '';
+      if (!password) {
+        setSettingsStatus(statusId, 'Enter your current password to delete your account.', 'error');
+        if (passwordInput) {
+          passwordInput.focus();
+        }
+        return;
+      }
+      if (!confirmInput || !confirmInput.checked) {
+        setSettingsStatus(statusId, 'Confirm that you want to delete this account.', 'error');
+        if (confirmInput) {
+          confirmInput.focus();
+        }
+        return;
+      }
+      const saveLabel = saveBtn ? saveBtn.textContent : 'Delete account';
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Deleting...';
+      }
+      deleteAccount({ password: password })
+        .then(function() {
+          if (passwordInput) {
+            passwordInput.value = '';
+          }
+          if (confirmInput) {
+            confirmInput.checked = false;
+          }
+          renderAccountPage(null);
+          const deletedStatus = document.getElementById('account-deleted-status');
+          if (deletedStatus) {
+            deletedStatus.textContent = 'Your account has been deleted.';
+            deletedStatus.className = 'auth-status auth-status--success';
+          }
+        })
+        .catch(function(error) {
+          setSettingsStatus(statusId, error.message || 'Could not delete this account.', 'error');
+        })
+        .finally(function() {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = saveLabel;
+          }
+        });
+    });
   }
 
   function renderAccountPage(user) {
@@ -1253,6 +1357,13 @@
     dashboard.hidden = !signedIn || Boolean(isBusiness);
     if (business) {
       business.hidden = !isBusiness;
+    }
+    if (signedIn) {
+      const deletedStatus = document.getElementById('account-deleted-status');
+      if (deletedStatus) {
+        deletedStatus.textContent = '';
+        deletedStatus.className = 'auth-status';
+      }
     }
     if (!signedIn) {
       document.body.classList.remove('portal-open');
@@ -1571,6 +1682,7 @@
     logout: logout,
     me: me,
     updateProfile: updateProfile,
+    deleteAccount: deleteAccount,
     getToken: getToken,
     getUser: getStoredUser,
     listBookings: listBookings,

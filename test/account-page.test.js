@@ -227,6 +227,30 @@ test('business accounts get a portal for uploading accommodation locations', () 
   assert.doesNotMatch(html, /Old Town Riverside Hostel/);
 });
 
+test('signed-in account pages offer deletion for guest and business accounts', () => {
+  const html = fs.readFileSync(path.join(root, 'account.html'), 'utf8');
+  const personal = html.slice(
+    html.indexOf('id="account-dashboard"'),
+    html.indexOf('id="business-dashboard"')
+  );
+  const business = html.slice(html.indexOf('id="business-dashboard"'));
+  assert.match(personal, /id="account-delete-form"/);
+  assert.match(personal, /id="account-delete-password"/);
+  assert.match(personal, /id="account-delete-confirm"/);
+  assert.match(personal, /Delete account/);
+  assert.match(business, /id="business-delete-form"/);
+  assert.match(business, /id="business-delete-password"/);
+  assert.match(business, /Delete account/);
+
+  const source = fs.readFileSync(path.join(root, 'assets/auth-client.js'), 'utf8');
+  assert.match(source, /function deleteAccount/);
+  assert.match(source, /\/api\/auth\/delete/);
+  assert.match(source, /localAccounts\.deleteAccount/);
+  assert.match(source, /removeForUser/);
+  assert.match(html, /id="account-deleted-status"/);
+  assert.match(source, /Your account has been deleted/);
+});
+
 test('personal account settings can upload a photo and change the email address', () => {
   const html = fs.readFileSync(path.join(root, 'account.html'), 'utf8');
   const personal = html.slice(
