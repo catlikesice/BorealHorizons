@@ -96,4 +96,9 @@ test('local storage keeps each business account’s locations separate', () => {
   );
   store.remove('biz-1', first.id);
   assert.deepEqual(store.list('biz-1'), []);
+
+  store.create('biz-1', locationPayload({ name: 'Harbour House Hotel' }));
+  store.removeForUser('biz-1');
+  assert.deepEqual(store.list('biz-1'), []);
+  assert.equal(store.list('biz-2').length, 1);
 });

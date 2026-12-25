@@ -13,6 +13,8 @@ const DATA_DIR = process.env.AUTH_DATA_DIR
   : path.join(__dirname, '..', 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+const BOOKINGS_FILE = path.join(DATA_DIR, 'bookings.json');
+const PROPERTIES_FILE = path.join(DATA_DIR, 'properties.json');
 
 const authLimiter = process.env.AUTH_RATE_LIMIT_DISABLED === '1'
   ? function skipAuthLimit(req, res, next) { next(); }
@@ -126,6 +128,17 @@ function isValidWebsite(value) {
     return Boolean(url.hostname && url.hostname.includes('.'));
   } catch (error) {
     return false;
+  }
+}
+
+function removeOwnedRecords(filePath, userId) {
+  const list = readJson(filePath, []);
+  if (!Array.isArray(list)) {
+    return;
+  }
+  const next = list.filter((entry) => !(entry && entry.userId === userId));
+  if (next.length !== list.length) {
+    writeJson(filePath, next);
   }
 }
 
@@ -425,6 +438,34 @@ router.get('/me', (req, res) => {
     return res.status(401).json({ error: 'Not authenticated.' });
   }
   return res.json({ user: publicUser(user) });
+});
+
+router.post('/delete', authLimiter, (req, res) => {
+  const current = findUserByToken(getTokenFromRequest(req));
+  if (!current) {
+    return res.status(401).json({ error: 'Not authenticated.' });
+  }
+
+  const password = String((req.body && req.body.password) || '');
+  if (!password) {
+    return res.status(400).json({ error: 'Enter your current password to delete your account.' });
+  }
+  if (!verifyPassword(password, current.passwordSalt, current.passwordHash)) {
+    return res.status(401).json({ error: 'Current password is incorrect.' });
+  }
+
+  const users = readJson(USERS_FILE, []);
+  const nextUsers = users.filter((user) => user.id !== current.id);
+  if (nextUsers.length === users.length) {
+    return res.status(401).json({ error: 'Not authenticated.' });
+  }
+
+  writeJson(USERS_FILE, nextUsers);
+  clearSessionsForUser(current.id);
+  removeOwnedRecords(BOOKINGS_FILE, current.id);
+  removeOwnedRecords(PROPERTIES_FILE, current.id);
+
+  return res.json({ message: 'Account deleted.' });
 });
 
 router.post('/logout', (req, res) => {

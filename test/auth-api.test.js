@@ -449,3 +449,92 @@ test('resets a forgotten password without revealing whether the email exists', a
   assert.equal(newLogin.status, 200);
   assert.equal(newLogin.data.user.email, email);
 });
+
+test('deletes a signed-in account and its bookings after the password is confirmed', async () => {
+  const email = 'delete-' + Date.now() + '@example.com';
+  const password = 'password123';
+  const created = await jsonRequest('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Delete Guest',
+      email,
+      password,
+      birthDate: '15/03/1990'
+    })
+  });
+  assert.equal(created.status, 201, created.data && created.data.error);
+  const token = created.data.token;
+  const userId = created.data.user.id;
+
+  fs.writeFileSync(path.join(dataDir, 'bookings.json'), JSON.stringify([
+    { id: 'booking-keep', userId: 'someone-else', confirmationCode: 'BH-KEEP' },
+    { id: 'booking-drop', userId, confirmationCode: 'BH-DROP' }
+  ]), 'utf8');
+  fs.writeFileSync(path.join(dataDir, 'properties.json'), JSON.stringify([
+    { id: 'property-drop', userId },
+    { id: 'property-keep', userId: 'someone-else' }
+  ]), 'utf8');
+
+  const missingPassword = await jsonRequest('/api/auth/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token
+    },
+    body: JSON.stringify({})
+  });
+  assert.equal(missingPassword.status, 400);
+
+  const wrongPassword = await jsonRequest('/api/auth/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token
+    },
+    body: JSON.stringify({ password: 'wrong-password' })
+  });
+  assert.equal(wrongPassword.status, 401);
+
+  const stillThere = await jsonRequest('/api/auth/me', {
+    headers: { Authorization: 'Bearer ' + token }
+  });
+  assert.equal(stillThere.status, 200);
+
+  const deleted = await jsonRequest('/api/auth/delete', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + token
+    },
+    body: JSON.stringify({ password })
+  });
+  assert.equal(deleted.status, 200, deleted.data && deleted.data.error);
+  assert.match(deleted.data.message, /deleted/i);
+
+  const after = await jsonRequest('/api/auth/me', {
+    headers: { Authorization: 'Bearer ' + token }
+  });
+  assert.equal(after.status, 401);
+
+  const login = await jsonRequest('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  });
+  assert.equal(login.status, 401);
+
+  const bookings = JSON.parse(fs.readFileSync(path.join(dataDir, 'bookings.json'), 'utf8'));
+  assert.deepEqual(bookings.map((booking) => booking.id), ['booking-keep']);
+  const properties = JSON.parse(fs.readFileSync(path.join(dataDir, 'properties.json'), 'utf8'));
+  assert.deepEqual(properties.map((property) => property.id), ['property-keep']);
+});
+
+test('refuses account deletion when the visitor is not signed in', async () => {
+  const deleted = await jsonRequest('/api/auth/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: 'password123' })
+  });
+  assert.equal(deleted.status, 401);
+});
