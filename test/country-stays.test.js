@@ -84,3 +84,11 @@ test('Norway country stays include Lofoten, fjord, and harbour hotels', () => {
   assert.ok(hotels.some((hotel) => hotel.name === 'Ny-Ålesund Polar Lodge'));
   assert.ok(listCityPages().some((page) => page.page_url === 'html/cities/norway/norway.html'));
 });
+
+test('Iceland country stays include lake and Snæfellsnes hotels', () => {
+  const hotels = hotelsFor('html/cities/iceland/iceland.html');
+  assert.ok(hotels.length >= 2);
+  assert.ok(hotels.some((hotel) => hotel.name === 'Mývatn Lake Hotel'));
+  assert.ok(hotels.some((hotel) => hotel.name === 'Hotel Egilsen'));
+  assert.ok(listCityPages().some((page) => page.page_url === 'html/cities/iceland/iceland.html'));
+});

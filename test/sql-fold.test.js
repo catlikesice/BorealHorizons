@@ -67,7 +67,7 @@ test('fold_map matches the JavaScript normalizer', () => {
   }
 
   const cities = db.prepare('SELECT name, country, description, search_text, name_key FROM cities').all();
-  assert.equal(cities.length, 150);
+  assert.equal(cities.length, 157);
   for (const city of cities) {
     const joined = [city.name, city.name, city.country, city.description, '', 'city'].join(' ');
     assert.equal(foldText(db, joined), city.search_text, city.name);
@@ -80,7 +80,7 @@ test('fold_map matches the JavaScript normalizer', () => {
     FROM hotels AS h
     JOIN cities AS c ON c.id = h.city_id
   `).all();
-  assert.equal(hotels.length, 299);
+  assert.equal(hotels.length, 316);
   for (const hotel of hotels) {
     const joined = [hotel.name, hotel.city, hotel.country, hotel.description, hotel.price, 'hotel'].join(' ');
     assert.equal(foldText(db, joined), hotel.search_text, hotel.name);
