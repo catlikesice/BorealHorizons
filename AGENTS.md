@@ -65,6 +65,7 @@ New pages need the shared navbar (`site-preferences.js`) and a viewport meta tag
 - Mission and chain pages use a photo hero with the title on the image: homepage Abisko, EcoTourism Estonian lake, Environmental Mission `unsustainability.png`, Reliable Blockchain crypto coins, Hotel Chains Copenhagen by sea.
 - Country and region names in addresses use Scotland, Northeast England, and Northwest England rather than a single United Kingdom bucket.
 - Business account types include `independent-hotel`, `hotel-chain`, `travel-agency`, `tour-operator`, `corporate`, and `other`.
+- Signed-in guests and businesses can delete their own account from Profile & settings after confirming the current password (`POST /api/auth/delete`).
 
 ## Catalog and listings
 
