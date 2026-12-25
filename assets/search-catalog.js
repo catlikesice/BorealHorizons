@@ -154,6 +154,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Egilsstaðir",
+      "city": "Egilsstaðir",
+      "country": "Iceland",
+      "url": "html/cities/iceland/egilsstaðir.html",
+      "description": "Browse hotels in Egilsstaðir, Iceland."
+    },
+    {
+      "type": "city",
       "name": "Esbjerg",
       "city": "Esbjerg",
       "country": "Denmark",
@@ -263,6 +271,22 @@ window.SEARCH_CATALOG = {
       "country": "Norway",
       "url": "html/cities/norway/hemsedal.html",
       "description": "Browse hotels in Hemsedal, Norway."
+    },
+    {
+      "type": "city",
+      "name": "Höfn",
+      "city": "Höfn",
+      "country": "Iceland",
+      "url": "html/cities/iceland/höfn.html",
+      "description": "Browse hotels in Höfn, Iceland."
+    },
+    {
+      "type": "city",
+      "name": "Húsavík",
+      "city": "Húsavík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/húsavík.html",
+      "description": "Browse hotels in Húsavík, Iceland."
     },
     {
       "type": "city",
@@ -650,6 +674,14 @@ window.SEARCH_CATALOG = {
     },
     {
       "type": "city",
+      "name": "Selfoss",
+      "city": "Selfoss",
+      "country": "Iceland",
+      "url": "html/cities/iceland/selfoss.html",
+      "description": "Browse hotels in Selfoss, Iceland."
+    },
+    {
+      "type": "city",
       "name": "Šiauliai",
       "city": "Šiauliai",
       "country": "Lithuania",
@@ -791,6 +823,14 @@ window.SEARCH_CATALOG = {
       "country": "Iceland",
       "url": "html/cities/iceland/vestmannaeyjar.html",
       "description": "Browse hotels in Vestmannaeyjar, Iceland."
+    },
+    {
+      "type": "city",
+      "name": "Vík",
+      "city": "Vík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/vík.html",
+      "description": "Browse hotels in Vík, Iceland."
     },
     {
       "type": "city",
@@ -3616,6 +3656,171 @@ window.SEARCH_CATALOG = {
       "price": "0.08 ETH / night",
       "priceEth": 0.08,
       "description": "Spa hotel in Äkäslompolo, with pools and views toward Ylläs."
+    },
+    {
+      "type": "hotel",
+      "name": "Hotel Selfoss",
+      "city": "Selfoss",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-selfoss.html",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
+      "price": "0.08 ETH / night",
+      "priceEth": 0.08,
+      "description": "Town hotel in Selfoss, on the Ölfusá river at the start of the south-coast road."
+    },
+    {
+      "type": "hotel",
+      "name": "South Iceland Hotel",
+      "city": "Selfoss",
+      "country": "Iceland",
+      "url": "html/cities/iceland/south-iceland-hotel.html",
+      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
+      "price": "0.07 ETH / night",
+      "priceEth": 0.07,
+      "description": "Practical hotel in Selfoss, a base for Þingvellir and the south-coast road."
+    },
+    {
+      "type": "hotel",
+      "name": "Ölfusá Guesthouse",
+      "city": "Selfoss",
+      "country": "Iceland",
+      "url": "html/cities/iceland/olfusa-guesthouse.html",
+      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
+      "price": "0.055 ETH / night",
+      "priceEth": 0.055,
+      "description": "Riverside guesthouse in Selfoss, a short walk from the town centre and the river path."
+    },
+    {
+      "type": "hotel",
+      "name": "Hotel Vík",
+      "city": "Vík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-vik.html",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
+      "price": "0.08 ETH / night",
+      "priceEth": 0.08,
+      "description": "Village hotel in Vík, below the church hill and close to the black-sand beach."
+    },
+    {
+      "type": "hotel",
+      "name": "Hotel Kría",
+      "city": "Vík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-kria.html",
+      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
+      "price": "0.09 ETH / night",
+      "priceEth": 0.09,
+      "description": "South-coast hotel in Vík, with views toward Reynisdrangar and the sea stacks."
+    },
+    {
+      "type": "hotel",
+      "name": "Black Beach Guesthouse",
+      "city": "Vík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/black-beach-guesthouse.html",
+      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
+      "price": "0.06 ETH / night",
+      "priceEth": 0.06,
+      "description": "Guesthouse in Vík, a short walk from Reynisfjara and the village harbour road."
+    },
+    {
+      "type": "hotel",
+      "name": "Hotel Höfn",
+      "city": "Höfn",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-hofn.html",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
+      "price": "0.08 ETH / night",
+      "priceEth": 0.08,
+      "description": "Harbour hotel in Höfn, facing the glacier lagoon road and the Vatnajökull ice cap."
+    },
+    {
+      "type": "hotel",
+      "name": "Hótel Jökull",
+      "city": "Höfn",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-jokull.html",
+      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
+      "price": "0.075 ETH / night",
+      "priceEth": 0.075,
+      "description": "Town hotel in Höfn, a base for glacier walks and the southeast coast."
+    },
+    {
+      "type": "hotel",
+      "name": "Harbour House Höfn",
+      "city": "Höfn",
+      "country": "Iceland",
+      "url": "html/cities/iceland/harbour-house-hofn.html",
+      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
+      "price": "0.06 ETH / night",
+      "priceEth": 0.06,
+      "description": "Harbour house in Höfn, beside the fishing boats and the lobster restaurants."
+    },
+    {
+      "type": "hotel",
+      "name": "Icelandair Hotel Hérað",
+      "city": "Egilsstaðir",
+      "country": "Iceland",
+      "url": "html/cities/iceland/icelandair-hotel-herad.html",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
+      "price": "0.09 ETH / night",
+      "priceEth": 0.09,
+      "description": "Lakeside hotel in Egilsstaðir, on Lagarfljót in the middle of East Iceland."
+    },
+    {
+      "type": "hotel",
+      "name": "Hótel Valaskjálf",
+      "city": "Egilsstaðir",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-valaskjalf.html",
+      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
+      "price": "0.07 ETH / night",
+      "priceEth": 0.07,
+      "description": "Town hotel in Egilsstaðir, a practical stop on the Ring Road through the east."
+    },
+    {
+      "type": "hotel",
+      "name": "Lagarfljót Guesthouse",
+      "city": "Egilsstaðir",
+      "country": "Iceland",
+      "url": "html/cities/iceland/lagarfljot-guesthouse.html",
+      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
+      "price": "0.055 ETH / night",
+      "priceEth": 0.055,
+      "description": "Guesthouse in Egilsstaðir, looking across Lagarfljót toward the forested shore."
+    },
+    {
+      "type": "hotel",
+      "name": "Fosshotel Húsavík",
+      "city": "Húsavík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/fosshotel-husavik.html",
+      "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=400&q=80",
+      "price": "0.09 ETH / night",
+      "priceEth": 0.09,
+      "description": "Harbour hotel in Húsavík, above the whale-watching pier on Skjálfandi bay."
+    },
+    {
+      "type": "hotel",
+      "name": "Hotel Húsavík",
+      "city": "Húsavík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/hotel-husavik.html",
+      "image": "https://images.unsplash.com/photo-1464983953574-0892a716854b?fit=crop&w=400&q=80",
+      "price": "0.08 ETH / night",
+      "priceEth": 0.08,
+      "description": "Town hotel in Húsavík, a short walk from the church and the old harbour."
+    },
+    {
+      "type": "hotel",
+      "name": "Árból Guesthouse",
+      "city": "Húsavík",
+      "country": "Iceland",
+      "url": "html/cities/iceland/arbol-guesthouse.html",
+      "image": "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?fit=crop&w=400&q=80",
+      "price": "0.06 ETH / night",
+      "priceEth": 0.06,
+      "description": "Timber guesthouse in Húsavík, close to the harbour and the whale museum."
     }
   ]
 };
